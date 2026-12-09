@@ -1270,15 +1270,27 @@ function enhancePlan(el) {
   });
   const toc = lessonContent.querySelector('.plan-toc ol');
   toc.innerHTML = sections.map(h => `<li><button data-jump="${h.id}">${esc(h.textContent)}</button></li>`).join('');
-  const marks = [...toc.querySelectorAll('button')];
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      marks.forEach(b => b.setAttribute('aria-current', b.dataset.jump === e.target.id));
-    });
-  }, { root: lessonDlg, rootMargin: '0px 0px -75% 0px' });
-  sections.forEach(h => spy.observe(h));
+  markPlanSection();
 }
+
+// Highlight the section whose heading has scrolled past the top quarter of the view.
+// Short final sections never get that far, so reaching the bottom selects the last one.
+function markPlanSection() {
+  const marks = [...lessonContent.querySelectorAll('.plan-toc button')];
+  if (!marks.length) return;
+  const line = lessonDlg.clientHeight * 0.25;
+  const atBottom = lessonDlg.scrollTop + lessonDlg.clientHeight >= lessonDlg.scrollHeight - 4;
+  let active = 0;
+  marks.forEach((b, i) => { if (document.getElementById(b.dataset.jump).getBoundingClientRect().top <= line) active = i; });
+  if (atBottom) active = marks.length - 1;
+  marks.forEach((b, i) => b.setAttribute('aria-current', i === active));
+}
+let markQueued = false;
+lessonDlg.addEventListener('scroll', () => {
+  if (markQueued) return;
+  markQueued = true;
+  requestAnimationFrame(() => { markQueued = false; markPlanSection(); });
+}, { passive: true });
 
 function openLesson(slug) {
   const i = LESSONS.findIndex(l => l.slug === slug);

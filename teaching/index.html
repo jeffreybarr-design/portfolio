@@ -546,11 +546,8 @@ dialog {
   max-width: 1200px;
   margin: 0 auto;
   padding: 64px var(--gutter) 80px;
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 56px;
-  align-items: center;
 }
+.lesson-hero-inner > div { max-width: 860px; }
 .lesson-grade { font-weight: 700; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--glitch-cyan); margin-bottom: 12px; }
 .lesson-title {
   font-family: var(--font-display);
@@ -565,10 +562,6 @@ dialog {
 .lesson-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .fact-label { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #A9B3C1; margin-bottom: 4px; }
 .fact-value { font-size: 16px; line-height: 1.4; }
-.lesson-cover { justify-self: center; width: 100%; max-width: 380px; }
-.lesson-cover button { display: block; width: 100%; box-shadow: var(--effect-photo); background: #fff; }
-.lesson-cover img { width: 100%; }
-.lesson-cover figcaption { margin-top: 20px; text-align: center; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: #A9B3C1; }
 .lesson-title:focus { outline: none; }
 
 .lesson-body { max-width: 1200px; margin: 0 auto; padding: 72px var(--gutter) 96px; }
@@ -618,6 +611,8 @@ dialog {
 }
 .gallery button:hover { box-shadow: 4px 4px 0 var(--glitch-cyan), -4px -4px 0 var(--glitch-red); transform: translateY(-2px); }
 .gallery img { width: 100%; height: auto; }
+.gallery.grid { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.gallery.grid button { margin-bottom: 0; }
 
 /* Lesson plan text (loaded from plans/<slug>.html), with a sticky section list beside it */
 .plan-layout {
@@ -806,8 +801,7 @@ dialog {
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 72px; padding-top: 120px; padding-bottom: 120px; }
   .hero-wall { max-width: 440px; }
-  .lesson-hero-inner { grid-template-columns: 1fr; gap: 48px; padding-top: 40px; }
-  .lesson-cover { max-width: 300px; order: -1; }
+  .lesson-hero-inner { padding-top: 40px; }
 }
 @media (max-width: 640px) {
   :root { --gutter: 16px; }
@@ -838,6 +832,7 @@ dialog {
   .gallery-head h3 { font-size: 26px; }
   .gallery { columns: 2 140px; column-gap: 12px; }
   .gallery button { margin-bottom: 12px; }
+  .gallery.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .plan { font-size: 16px; }
   .plan h3 { font-size: 26px; margin-top: 56px; gap: 12px; }
   .plan h3::before { font-size: 17px; }
@@ -1064,7 +1059,8 @@ const LESSONS = [
     focus: ['Elements & principles of design', 'Studio safety'],
     summary: 'Students researched an insect, sketched thumbnail designs, and sawed, filed, soldered, and polished a metal piece. Along the way they made safety posters, kept journals, took a tools test, and wrote a self-evaluation.' },
   { slug: 'personal-container', school: 'gh', grade: 'HS', title: 'Personal Container', time: '7 class periods',
-    media: 'Soldered copper, enamel', history: 'Native American metalwork', cover: 'work-1', course: 'Jewelry II',
+    media: 'Soldered copper, enamel', history: 'Native American metalwork', cover: 'work-2', course: 'Jewelry II',
+    workNote: 'Finished containers, and students soldering and firing enamel in the studio.',
     focus: ['Color theory', 'Enameling', 'Hinges'],
     summary: 'Each student built a hinged metal container that represents themselves. They soldered the box, then enameled personal imagery onto it, putting color theory to work in the kiln.' },
   { slug: 'stone-figures', school: 'gh', grade: 'HS', title: 'Stone Figures', time: 'Multi-week unit',
@@ -1157,7 +1153,7 @@ const LESSONS = [
     quote: 'If I could do this lesson again, I would have spent more time on shading techniques.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[],"work":[0.726,1.449,1.438]},"self-portraits":{"ex":[0.776],"work":[0.691]},"the-talent-show":{"ex":[0.725],"work":[0.662,0.676,1.461]},"my-talent":{"ex":[0.769],"work":[0.659,0.676,1.455]},"under-the-sea":{"ex":[0.772],"work":[0.662,0.68,1.464]},"pop-tv":{"ex":[0.771],"work":[0.682,0.691,0.682,0.696]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1.512,1.512,1.512,1.512,1.512]},"personal-container":{"ex":[],"work":[1.512,1.512]},"stone-figures":{"ex":[],"work":[1.512,1.512,1.512,1.512,1.512,1.512,1.512]}};
+const ASPECT = {"wallpaper-prints":{"ex":[],"work":[0.726,1.449,1.438]},"self-portraits":{"ex":[0.776],"work":[0.691]},"the-talent-show":{"ex":[0.725],"work":[0.662,0.676,1.461]},"my-talent":{"ex":[0.769],"work":[0.659,0.676,1.455]},"under-the-sea":{"ex":[0.772],"work":[0.662,0.68,1.464]},"pop-tv":{"ex":[0.771],"work":[0.682,0.691,0.682,0.696]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1.512,1.512,1.512,1.512,1.512]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1.512,1.512,1.512,1.512,1.512,1.512,1.512]}};
 
 const gradeLabel = l => l.grade === 'HS' ? `High School · ${l.course}` : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp`;
@@ -1188,7 +1184,9 @@ const lessonContent = document.getElementById('lesson-content');
 let current = -1;
 
 function galleryHTML(l, role) {
-  return `<div class="gallery">${ASPECT[l.slug][role].map((a, i) =>
+  // Square photo sets read left to right in an even grid; mixed shapes use the masonry columns.
+  const square = ASPECT[l.slug][role].every(a => a === 1);
+  return `<div class="gallery${square ? ' grid' : ''}">${ASPECT[l.slug][role].map((a, i) =>
     `<button data-view="${role}" data-i="${i}" aria-label="Enlarge image ${i + 1}">
        <img src="${img(l.slug, `${role}-${i + 1}`, true)}" alt="" loading="lazy" style="aspect-ratio:${a}">
      </button>`).join('')}</div>`;
@@ -1196,8 +1194,6 @@ function galleryHTML(l, role) {
 
 function renderLesson(l) {
   const a = ASPECT[l.slug];
-  const coverRole = l.cover.split('-')[0];
-  const coverIdx = +l.cover.split('-')[1] - 1;
   lessonContent.innerHTML = `
     <header class="lesson-hero">
       <img class="bg red" src="../red.svg" alt=""><img class="bg blue" src="../blue.svg" alt="">
@@ -1212,21 +1208,18 @@ function renderLesson(l) {
             <div><div class="fact-label">Length</div><div class="fact-value">${l.time}</div></div>
           </div>
         </div>
-        <figure class="lesson-cover"><button data-view="${coverRole}" data-i="${coverIdx}" aria-label="Enlarge">
-          <img src="${img(l.slug, l.cover)}" alt="${esc(l.title)}"></button>
-          <figcaption>${coverRole === 'ex' ? 'My example' : 'Student work'}</figcaption></figure>
       </div>
     </header>
     <div class="lesson-body">
       ${l.quote ? `<figure class="reflection"><figcaption class="fact-label">From my lesson evaluation</figcaption>
         <blockquote>“${esc(l.quote)}”</blockquote></figure>` : ''}
-      ${a.ex.length > (coverRole === 'ex' ? 1 : 0) ? `<section class="gallery-block">
+      ${a.ex.length ? `<section class="gallery-block">
         <div class="gallery-head"><h3>My example</h3></div>
         <p class="gallery-note">The piece I made to introduce the lesson and demonstrate the technique.</p>
         ${galleryHTML(l, 'ex')}</section>` : ''}
       <section class="gallery-block">
         <div class="gallery-head"><h3>Student work</h3><span class="gallery-count">${a.work.length} photos</span></div>
-        <p class="gallery-note">${l.school === 'hm' ? 'Finished pieces and the displays they went up in around the school.' : 'Finished pieces and the studio where they were made.'}</p>
+        <p class="gallery-note">${l.workNote ?? (l.school === 'hm' ? 'Finished pieces and the displays they went up in around the school.' : 'Finished pieces and the studio where they were made.')}</p>
         ${galleryHTML(l, 'work')}</section>
       <section class="gallery-block">
         <div class="gallery-head"><h3>Lesson plan</h3></div>

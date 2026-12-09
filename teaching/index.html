@@ -619,30 +619,54 @@ dialog {
 .gallery button:hover { box-shadow: 4px 4px 0 var(--glitch-cyan), -4px -4px 0 var(--glitch-red); transform: translateY(-2px); }
 .gallery img { width: 100%; height: auto; }
 
-/* Lesson plan text (loaded from plans/<slug>.html) */
-.plan {
-  background: var(--bg-card);
-  border-radius: var(--r-16);
-  box-shadow: var(--effect-card);
-  padding: 48px 56px 56px;
-  max-width: 880px;
-  min-height: 200px;
-  color: var(--text-body);
-  font-size: 17px;
-  line-height: 1.65;
+/* Lesson plan text (loaded from plans/<slug>.html), with a sticky section list beside it */
+.plan-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 760px);
+  gap: 64px;
+  align-items: start;
 }
-.plan > h3:first-child { display: none; }
+.plan-toc { position: sticky; top: 96px; }
+.plan-toc ol { list-style: none; border-left: 2px solid #D3D8DF; }
+.plan-toc button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  padding: 7px 0 7px 18px;
+  margin-left: -2px;
+  border-left: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.plan-toc button:hover { color: var(--text-dark); }
+.plan-toc button[aria-current="true"] { color: var(--text-dark); font-weight: 500; border-left-color: var(--glitch-red); }
+
+.plan { color: var(--text-body); font-size: 18px; line-height: 1.7; min-height: 200px; }
 .plan h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 28px;
-  letter-spacing: -0.5px;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -1px;
   color: var(--text-dark);
-  margin: 56px 0 8px;
-  padding-top: 40px;
-  border-top: 1px solid #E3E6EB;
+  margin: 80px 0 24px;
+  padding-top: 28px;
+  border-top: 2px solid var(--text-dark);
+  scroll-margin-top: 88px;
 }
-.plan > h3:first-child + h4, .plan > h3:first-child + p { margin-top: 0; }
+.plan h3:first-child { margin-top: 0; }
+.plan h3::before {
+  content: attr(data-num);
+  font-weight: 200;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--glitch-red);
+}
 .plan h4 {
   font-family: var(--font-body);
   font-weight: 700;
@@ -650,17 +674,78 @@ dialog {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin: 28px 0 8px;
+  margin: 40px 0 12px;
 }
-.plan p { margin-bottom: 12px; }
+.plan h3 + h4 { margin-top: 0; }
+.plan p { margin-bottom: 16px; }
 .plan strong { color: var(--text-dark); font-weight: 600; }
-.plan ul, .plan ol { margin: 0 0 16px 1.25em; }
-.plan li { margin-bottom: 6px; }
-.plan li > ul { margin: 6px 0 4px 1.25em; }
-.plan ul.numbered, .plan ul.numbered ul { list-style: none; margin-left: 0; }
-.plan ul.numbered ul { padding-left: 1.5em; }
-.plan .columns { columns: 2 200px; column-gap: 32px; }
+.plan em { font-style: italic; }
+.plan ul, .plan ol { margin: 0 0 20px 1.2em; }
+.plan li { margin-bottom: 8px; padding-left: 4px; }
+.plan li::marker { color: #9AA4B2; }
+.plan li > ul { margin: 10px 0 4px 0; }
+
+/* Quizzes, tests and self-evaluations keep their own numbering */
+.plan ul.numbered { list-style: none; margin-left: 0; }
+.plan ul.numbered > li { margin-bottom: 14px; color: var(--text-dark); }
+.plan ul.numbered ul { list-style: none; margin-left: 1.6em; color: var(--text-body); }
+.plan ul.numbered ul li { margin-bottom: 4px; }
+
+/* Materials: a two-column checklist */
+.plan ul.checklist { list-style: none; margin-left: 0; columns: 2 220px; column-gap: 40px; }
+.plan ul.checklist li { position: relative; padding-left: 28px; break-inside: avoid; }
+.plan ul.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 2px; top: 0.5em;
+  width: 12px; height: 12px;
+  border: 1.5px solid #9AA4B2;
+  border-radius: 3px;
+}
+
+/* Vocabulary and integration: tags */
+.plan ul.chips { list-style: none; margin-left: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.plan ul.chips li {
+  margin: 0;
+  padding: 4px 14px;
+  font-size: 15px;
+  border-radius: var(--r-full);
+  background: #fff;
+  border: 1px solid #D3D8DF;
+  color: var(--text-dark);
+}
+
+/* Demonstration: numbered steps */
+.plan ul.steps { list-style: none; margin-left: 0; counter-reset: step; }
+.plan ul.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 14px; }
+.plan ul.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.1em;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--text-dark);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 28px;
+  text-align: center;
+}
+
+.plan .columns { columns: 2 200px; column-gap: 40px; }
 .plan .columns li { break-inside: avoid; }
+
+/* My evaluation: set like a pull quote */
+.plan p.reflective {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  padding-left: 28px;
+  border-left: 3px solid var(--glitch-red);
+  box-shadow: -3px 0 0 var(--glitch-cyan);
+}
 
 /* ═══════════════════════════════════════
    LIGHTBOX
@@ -715,6 +800,8 @@ dialog {
   .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exp-layout { grid-template-columns: 1fr; gap: 48px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 32px; }
+  .plan-layout { grid-template-columns: minmax(0, 1fr); }
+  .plan-toc { display: none; }
 }
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 72px; padding-top: 120px; padding-bottom: 120px; }
@@ -751,8 +838,10 @@ dialog {
   .gallery-head h3 { font-size: 26px; }
   .gallery { columns: 2 140px; column-gap: 12px; }
   .gallery button { margin-bottom: 12px; }
-  .plan { padding: 28px 20px 36px; font-size: 16px; }
-  .plan h3 { font-size: 23px; margin-top: 40px; padding-top: 32px; }
+  .plan { font-size: 16px; }
+  .plan h3 { font-size: 26px; margin-top: 56px; gap: 12px; }
+  .plan h3::before { font-size: 17px; }
+  .plan p.reflective { font-size: 19px; padding-left: 20px; }
   .viewer-stage { inset: 60px 8px 48px; }
   .viewer-nav { top: auto; bottom: 4px; transform: none; width: 40px; height: 40px; }
 }
@@ -1141,8 +1230,11 @@ function renderLesson(l) {
         ${galleryHTML(l, 'work')}</section>
       <section class="gallery-block">
         <div class="gallery-head"><h3>Lesson plan</h3></div>
-        <p class="gallery-note">The plan as I wrote it${l.quote ? ', with my evaluation afterward' : ''}, plus the ${l.school === 'gh' ? 'grading criteria, tests and' : 'quiz and'} student self-evaluation.</p>
-        <article class="plan" aria-busy="true"></article></section>
+        <p class="gallery-note">As I wrote it in 1997, during my student teaching.</p>
+        <div class="plan-layout">
+          <nav class="plan-toc" aria-label="Lesson plan sections"><ol></ol></nav>
+          <article class="plan" aria-busy="true"></article>
+        </div></section>
     </div>`;
   lessonContent.scrollTop = 0;
   lessonDlg.scrollTop = 0;
@@ -1157,10 +1249,40 @@ async function loadPlan(slug) {
     planCache[slug] ??= await fetch(`plans/${slug}.html`).then(r => { if (!r.ok) throw r; return r.text(); });
     if (LESSONS[current]?.slug !== slug) return;   // moved on to another lesson meanwhile
     el.innerHTML = planCache[slug];
+    enhancePlan(el);
   } catch {
     el.innerHTML = '<p>The lesson plan could not be loaded. Please refresh the page.</p>';
   }
   el.removeAttribute('aria-busy');
+}
+
+// Style lists by what they hold, number the sections, and build the section list.
+function enhancePlan(el) {
+  el.querySelectorAll('ul').forEach(list => {
+    const label = list.previousElementSibling?.textContent ?? '';
+    if (list.classList.contains('numbered')) return;
+    if (/^(Vocabulary|Integration)/.test(label)) list.className = 'chips';
+    else if (/^Materials and visuals/.test(label)) list.className = 'checklist';
+    else if (/^(Demonstration|Drawing from observation|Painting)$/.test(label) && list.parentElement === el) list.className = 'steps';
+  });
+  const sections = [...el.querySelectorAll('h3')];
+  if (sections[0]?.textContent === 'Lesson plan') sections[0].textContent = 'Overview';
+  sections.forEach((h, i) => {
+    h.id = `plan-${i}`;
+    h.dataset.num = String(i + 1).padStart(2, '0');
+    if (h.textContent !== 'My evaluation') return;
+    for (let p = h.nextElementSibling; p && p.tagName === 'P'; p = p.nextElementSibling) p.classList.add('reflective');
+  });
+  const toc = lessonContent.querySelector('.plan-toc ol');
+  toc.innerHTML = sections.map(h => `<li><button data-jump="${h.id}">${esc(h.textContent)}</button></li>`).join('');
+  const marks = [...toc.querySelectorAll('button')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      marks.forEach(b => b.setAttribute('aria-current', b.dataset.jump === e.target.id));
+    });
+  }, { root: lessonDlg, rootMargin: '0px 0px -75% 0px' });
+  sections.forEach(h => spy.observe(h));
 }
 
 function openLesson(slug) {
@@ -1199,6 +1321,8 @@ lessonDlg.addEventListener('click', e => {
     const next = (current + +step.dataset.step + LESSONS.length) % LESSONS.length;
     return void (location.hash = `lesson/${LESSONS[next].slug}`);
   }
+  const jump = e.target.closest('[data-jump]');
+  if (jump) return document.getElementById(jump.dataset.jump).scrollIntoView({ behavior: 'smooth' });
   const view = e.target.closest('[data-view]');
   if (view) openViewer(view.dataset.view, +view.dataset.i);
 });

@@ -1103,7 +1103,7 @@ const LESSONS = [
     summary: 'After looking at Warhol\'s soup cans, students drew a favorite food or toy and repeated colored lines around it until no white paper showed. Then they mounted it in a paper TV set with knobs and an antenna.',
     quote: 'She was proud of her son using something that he learned in class and applying it in his own work.' },
   { slug: 'journey-into-the-future', school: 'hm', grade: '1', title: 'Journey into the Future', time: '3 class periods',
-    media: 'Cut paper, colored pencil', history: 'Futurism: Balla, Duchamp', cover: 'work-3',
+    media: 'Cut paper, colored pencil', history: 'Futurism: Balla, Duchamp', cover: 'work-1',
     focus: ['Visual movement', 'Warm & cool colors'],
     summary: 'Students overlapped cut silhouettes of a "time machine" from dark to light to show speed, then drew the world of the future around it.',
     quote: 'The students seemed very interested in producing scenes that showed what they thought this world would look like in the future.' },
@@ -1144,11 +1144,11 @@ const LESSONS = [
     quote: 'They pretended that they were swimming and looking at the bottom of the sea.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
+const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
 
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
-const IMG_VERSION = 6;
+const IMG_VERSION = 7;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

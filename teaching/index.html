@@ -657,9 +657,8 @@ dialog {
 .plan h3:first-child { margin-top: 0; }
 .plan h3::before {
   content: attr(data-num);
-  font-weight: 200;
-  font-size: 22px;
-  letter-spacing: 1px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
   color: var(--glitch-red);
 }
 .plan h4 {
@@ -835,7 +834,6 @@ dialog {
   .gallery.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .plan { font-size: 16px; }
   .plan h3 { font-size: 26px; margin-top: 56px; gap: 12px; }
-  .plan h3::before { font-size: 17px; }
   .plan h4 { font-size: 20px; margin-top: 36px; }
   .plan p.reflective { font-size: 19px; padding-left: 20px; }
   .viewer-stage { inset: 60px 8px 48px; }

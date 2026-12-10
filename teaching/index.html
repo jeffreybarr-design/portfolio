@@ -530,7 +530,7 @@ dialog {
   z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 64px var(--gutter) 80px;
+  padding: 64px var(--gutter) 72px;
 }
 .lesson-hero-inner > div { max-width: 860px; }
 .lesson-grade { font-weight: 700; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--glitch-cyan); margin-bottom: 12px; }
@@ -542,10 +542,22 @@ dialog {
   letter-spacing: 1px;
   margin-bottom: 24px;
 }
-.lesson-summary { font-size: 20px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 32px; }
-.lesson-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.lesson-summary { font-size: 20px; line-height: 1.6; color: var(--text-secondary); }
 .fact-label { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #A9B3C1; margin-bottom: 4px; }
-.fact-value { font-size: 16px; line-height: 1.4; }
+.lesson-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  background: rgba(187, 196, 211, 0.3);
+  border-radius: 24px;
+  padding: 40px;
+  margin-bottom: 56px;
+  color: #2E353F;
+}
+.meta-cell { display: flex; align-items: center; gap: 12px; }
+.meta-cell svg { width: 32px; height: 32px; flex-shrink: 0; }
+.meta-label { font-size: 15px; font-weight: 700; color: #4C5564; margin-bottom: 4px; }
+.meta-value { font-size: 18px; line-height: 1.4; overflow-wrap: break-word; }
 .lesson-title:focus { outline: none; }
 
 .lesson-body { max-width: 1200px; margin: 0 auto; padding: 72px var(--gutter) 96px; }
@@ -782,7 +794,7 @@ dialog {
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 72px; padding-top: 120px; padding-bottom: 120px; }
   .hero-wall { max-width: 440px; }
-  .lesson-hero-inner { padding-top: 40px; }
+  .lesson-hero-inner { padding-top: 40px; padding-bottom: 48px; }
 }
 @media (max-width: 640px) {
   :root { --gutter: 16px; }
@@ -806,7 +818,8 @@ dialog {
   .lesson-bar { padding: 10px 16px; }
   .bar-pager { gap: 12px; }
   .bar-label { display: none; }
-  .lesson-facts { grid-template-columns: 1fr 1fr; }
+  .lesson-meta { grid-template-columns: minmax(0, 1fr); padding: 24px; gap: 20px; margin-bottom: 48px; }
+  .meta-value { font-size: 16px; }
   .lesson-summary { font-size: 17px; }
   .lesson-body { padding-top: 48px; padding-bottom: 64px; }
   .reflection { padding: 28px 24px 28px 28px; margin-bottom: 56px; }
@@ -1180,15 +1193,15 @@ function renderLesson(l) {
           <p class="lesson-grade">${gradeLabel(l)} · ${SCHOOLS[l.school].name}</p>
           <h2 class="lesson-title" id="lesson-title" tabindex="-1">${l.title}</h2>
           <p class="lesson-summary">${esc(l.summary)}</p>
-          <div class="lesson-facts">
-            <div><div class="fact-label">Art history</div><div class="fact-value">${esc(l.history)}</div></div>
-            <div><div class="fact-label">Media</div><div class="fact-value">${esc(l.media)}</div></div>
-            <div><div class="fact-label">Length</div><div class="fact-value">${l.time}</div></div>
-          </div>
         </div>
       </div>
     </header>
     <div class="lesson-body">
+      <div class="lesson-meta">
+        <div class="meta-cell">${ICONS.history}<div><div class="meta-label">Art history</div><div class="meta-value">${esc(l.history)}</div></div></div>
+        <div class="meta-cell">${ICONS.media}<div><div class="meta-label">Media</div><div class="meta-value">${esc(l.media)}</div></div></div>
+        <div class="meta-cell">${ICONS.time}<div><div class="meta-label">Length</div><div class="meta-value">${l.time}</div></div></div>
+      </div>
       ${l.quote ? `<figure class="reflection"><figcaption class="fact-label">From my lesson evaluation</figcaption>
         <blockquote>“${esc(l.quote)}”</blockquote></figure>` : ''}
       ${a.ex.length ? `<section class="gallery-block">
@@ -1314,6 +1327,11 @@ lessonDlg.addEventListener('click', e => {
 const viewerDlg = document.getElementById('viewer');
 const viewerImg = document.getElementById('viewer-img');
 const viewerCaption = document.getElementById('viewer-caption');
+const ICONS = {
+  history: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5 8 2l6.5 3.5h-13ZM3 5.5v6M6 5.5v6M10 5.5v6M13 5.5v6M2 11.5h12M1 13.5h14"/></svg>',
+  media: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.5 2C14.5 1.86739 14.4473 1.74021 14.3535 1.64645C14.2598 1.55268 14.1326 1.5 14 1.5C11.245 1.5 8.41812 4.60687 6.84812 6.66437C6.28741 6.49265 5.69425 6.45482 5.11627 6.55392C4.53829 6.65302 3.99161 6.88629 3.52013 7.23499C3.04865 7.58369 2.66553 8.0381 2.40152 8.56172C2.13752 9.08535 1.99999 9.66359 1.99999 10.25C1.99999 12.18 0.778743 13.0456 0.720618 13.0856C0.631923 13.1455 0.564786 13.2323 0.529079 13.3332C0.493371 13.4341 0.490977 13.5437 0.522249 13.6461C0.553521 13.7485 0.616809 13.8381 0.702806 13.9018C0.788803 13.9655 0.892971 13.9999 0.999993 14H5.74999C6.33641 14 6.91465 13.8625 7.43827 13.5985C7.96189 13.3345 8.4163 12.9513 8.765 12.4799C9.1137 12.0084 9.34697 11.4617 9.44607 10.8837C9.54517 10.3057 9.50734 9.71258 9.33562 9.15187C11.3937 7.58187 14.5 4.755 14.5 2ZM5.74999 13H2.16437C2.58624 12.4006 2.99999 11.495 2.99999 10.25C2.99999 9.7061 3.16128 9.17442 3.46345 8.72218C3.76563 8.26995 4.19512 7.91747 4.69761 7.70933C5.20011 7.50119 5.75304 7.44673 6.28649 7.55284C6.81994 7.65895 7.30994 7.92086 7.69454 8.30546C8.07913 8.69005 8.34104 9.18005 8.44715 9.7135C8.55326 10.2469 8.4988 10.7999 8.29066 11.3024C8.08252 11.8049 7.73005 12.2344 7.27781 12.5365C6.82558 12.8387 6.29389 13 5.74999 13ZM7.77624 7.09688C7.99041 6.81938 8.20062 6.55792 8.40687 6.3125C8.9117 6.65357 9.34642 7.0883 9.68749 7.59312C9.44166 7.79896 9.1802 8.00917 8.90312 8.22375C8.61175 7.77238 8.22761 7.38824 7.77624 7.09688ZM10.445 6.92938C10.0675 6.39675 9.60262 5.93185 9.06999 5.55438C11.0562 3.39625 12.5544 2.74187 13.4387 2.56C13.2606 3.445 12.6031 4.94313 10.445 6.92938Z"/></svg>',
+  time: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8h3.5"/></svg>',
+};
 const ROLE_NAMES = { ex: 'My example', work: 'Student work' };
 let vRole, vIdx;
 

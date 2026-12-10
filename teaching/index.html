@@ -1060,6 +1060,7 @@ const LESSONS = [
     summary: 'Quick gesture drawings of classmates became the plan for a carved stone figure. Each student finished by writing a story about what their figure is doing.' },
   { slug: 'strange-tessellations', school: 'hm', grade: '6', title: 'Strange Tessellations', time: '4 class periods',
     media: 'Pencil, oak tag', history: 'M.C. Escher', cover: 'work-1',
+    workNote: 'Three students\' tessellations and a shading exercise.',
     focus: ['Value scale', 'Shading', 'Pattern'],
     summary: 'Value-scale and shading exercises led into Escher-style tessellations. Students traced a cut tile into a repeating pattern, then shaded each shape to look three-dimensional.',
     quote: 'If I could do this lesson again, I would have spent more time on shading techniques.' },
@@ -1150,12 +1151,12 @@ const LESSONS = [
     quote: 'They pretended that they were swimming and looking at the bottom of the sea.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[1,1,1,1]},"letter-art":{"ex":[1],"work":[1,1,1,1]},"cave-paintings":{"ex":[],"work":[1,1,1,1]},"stained-glass-windows":{"ex":[1],"work":[1,1,1,1]},"lunch-box-gargoyles":{"ex":[],"work":[1,1,1,1]},"illuminated-letters":{"ex":[1],"work":[1,1,1,1]},"colorful-feelings":{"ex":[1],"work":[1,1,1,1]},"fauvist-portrait":{"ex":[1],"work":[1,1,1,1]},"surrealist-collage":{"ex":[],"work":[1,1,1,1]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
+const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[1,1,1,1]},"letter-art":{"ex":[1],"work":[1,1,1,1]},"cave-paintings":{"ex":[],"work":[1,1,1,1]},"stained-glass-windows":{"ex":[1],"work":[1,1,1,1]},"lunch-box-gargoyles":{"ex":[],"work":[1,1,1,1]},"illuminated-letters":{"ex":[1],"work":[1,1,1,1]},"colorful-feelings":{"ex":[1],"work":[1,1,1,1]},"fauvist-portrait":{"ex":[1],"work":[1,1,1,1]},"surrealist-collage":{"ex":[],"work":[1,1,1,1]},"strange-tessellations":{"ex":[1,1],"work":[1,1,1,1]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
 
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
 // Card thumbnails (img/cards) are each lesson's cover photo cropped to the artwork; rebuild them when a cover changes.
-const IMG_VERSION = 20;
+const IMG_VERSION = 21;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -1204,7 +1205,8 @@ function galleryHTML(l) {
 
 function galleryNote(l) {
   const note = l.workNote ?? (l.school === 'hm' ? 'Finished pieces and the displays they went up in around the school.' : 'Finished pieces and the studio where they were made.');
-  return ASPECT[l.slug].ex.length ? `The example I made to introduce the lesson, then ${note[0].toLowerCase()}${note.slice(1)}` : note;
+  const n = ASPECT[l.slug].ex.length;
+  return n ? `The example${n > 1 ? 's' : ''} I made to introduce the lesson, then ${note[0].toLowerCase()}${note.slice(1)}` : note;
 }
 
 function renderLesson(l) {

@@ -1038,7 +1038,7 @@ const LESSONS = [
     focus: ['Color theory', 'Enameling', 'Hinges'],
     summary: 'Each student built a hinged metal container that represents themselves. They soldered the box, then enameled personal imagery onto it, putting color theory to work in the kiln.' },
   { slug: 'stone-figures', school: 'gh', grade: 'HS', title: 'Stone Figures', time: 'Multi-week unit',
-    media: 'Carved soapstone', history: 'Native American stone carving', cover: 'work-4', course: 'Native American Crafts',
+    media: 'Carved soapstone', history: 'Native American stone carving', cover: 'work-1', course: 'Native American Crafts',
     workNote: 'Finished soapstone figures, and a student shaping a piece in the studio.',
     focus: ['Gesture drawing', 'Sculpture'],
     summary: 'Quick gesture drawings of classmates became the plan for a carved stone figure. Each student finished by writing a story about what their figure is doing.' },
@@ -1140,7 +1140,7 @@ const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
 // Card thumbnails (img/cards) are each lesson's cover photo cropped to the artwork; rebuild them when a cover changes.
-const IMG_VERSION = 22;
+const IMG_VERSION = 23;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

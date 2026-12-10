@@ -1084,7 +1084,8 @@ const LESSONS = [
     summary: 'Students cut folded black-paper frames and filled them with tissue in primary or secondary colors, matched on both sides for symmetry. The windows were hung in every window in the school.',
     quote: 'One parent commented that she could see these projects from across the street.' },
   { slug: 'lunch-box-gargoyles', school: 'hm', grade: '3', title: 'Lunch Box Gargoyles', time: '4 class periods',
-    media: 'Clay, tempera, gloss', history: 'Medieval sculpture', cover: 'work-3',
+    media: 'Clay, tempera, gloss', history: 'Medieval sculpture', cover: 'work-1',
+    workNote: 'Four finished gargoyles, modeled in clay and painted to look like stone.',
     focus: ['Modeling', 'Freestanding sculpture'],
     summary: 'Students modeled freestanding clay gargoyles, guardians to protect their lunch, then fired them and painted them in grays to look like stone.',
     quote: 'Many students wanted to take their gargoyles home right after they finished them. I figured that this must be a sign of a successful lesson.' },
@@ -1146,12 +1147,12 @@ const LESSONS = [
     quote: 'They pretended that they were swimming and looking at the bottom of the sea.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[1,1,1,1]},"letter-art":{"ex":[1],"work":[1,1,1,1]},"cave-paintings":{"ex":[],"work":[1,1,1,1]},"stained-glass-windows":{"ex":[1],"work":[1,1,1,1]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
+const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[1,1,1,1]},"letter-art":{"ex":[1],"work":[1,1,1,1]},"cave-paintings":{"ex":[],"work":[1,1,1,1]},"stained-glass-windows":{"ex":[1],"work":[1,1,1,1]},"lunch-box-gargoyles":{"ex":[],"work":[1,1,1,1]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
 
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
 // Card thumbnails (img/cards) are each lesson's cover photo cropped to the artwork; rebuild them when a cover changes.
-const IMG_VERSION = 15;
+const IMG_VERSION = 16;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

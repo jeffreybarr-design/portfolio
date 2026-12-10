@@ -1150,7 +1150,8 @@ const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex
 
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
-const IMG_VERSION = 11;
+// Card thumbnails (img/cards) are each lesson's cover photo cropped to the artwork; rebuild them when a cover changes.
+const IMG_VERSION = 12;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -1162,7 +1163,7 @@ schoolsEl.innerHTML = Object.entries(SCHOOLS).map(([key, s]) => `
     <div class="cards-grid">
       ${LESSONS.filter(l => l.school === key).map(l => `
         <a class="lesson-card fi" href="#lesson/${l.slug}">
-          <div class="card-image"><img src="${img(l.slug, l.cover, true)}" alt="" loading="lazy"></div>
+          <div class="card-image"><img src="img/cards/${l.slug}.webp?v=${IMG_VERSION}" alt="" loading="lazy"></div>
           <div class="card-body">
             <div class="card-grade">${gradeLabel(l)}</div>
             <div class="card-title">${l.title}</div>

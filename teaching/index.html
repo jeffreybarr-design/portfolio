@@ -200,7 +200,11 @@ nav.nav-hidden { transform: translateY(-100%); }
   background: #fff;
   padding: 10px;
 }
-.hero-wall figure img { width: 100%; aspect-ratio: 0.726; object-fit: cover; }
+.hero-wall figure a { display: block; position: relative; }
+.hero-wall figure img { display: block; width: 100%; aspect-ratio: 0.726; object-fit: cover; }
+/* A new piece fades in over the old one, then replaces it */
+.hero-wall figure img.incoming { position: absolute; inset: 0; height: 100%; animation: hero-in 1s ease forwards; }
+@keyframes hero-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 .hero-wall figure:nth-child(1) { left: 2%;  top: 0;   transform: rotate(-6deg); }
 .hero-wall figure:nth-child(2) { right: 2%; top: 4%;  transform: rotate(5deg); }
 .hero-wall figure:nth-child(3) { left: 8%;  bottom: -8%; transform: rotate(4deg); }
@@ -870,11 +874,11 @@ dialog {
           <a class="btn-ghost" href="jeff_barr_art_teacher_resume.pdf" target="_blank" rel="noopener"><img src="../icons/FilePdf.svg" alt="">Resume</a>
         </div>
       </div>
-      <div class="hero-wall" aria-label="Example pieces I made for my lessons">
-        <figure><img src="img/hero/self-portraits.webp" alt="Crayon self-portrait labeled Mr. Barr, kindergarten example"></figure>
-        <figure><img src="img/hero/fauvist-portrait.webp" alt="Fauvist self-portrait in green and orange tempera, 4th grade example"></figure>
-        <figure><img src="img/hero/pop-tv.webp" alt="Pop Art marker drawing of a hamburger surrounded by repeated colored lines, 1st grade example"></figure>
-        <figure><img src="img/hero/stained-glass-windows.webp" alt="Tissue paper stained glass window, 3rd grade example"></figure>
+      <div class="hero-wall" aria-label="Student work from my lessons">
+        <figure><a href="#lesson/self-portraits"><img src="img/hero/pool/self-portraits-1.webp" alt="Student work from Self Portraits"></a></figure>
+        <figure><a href="#lesson/fauvist-portrait"><img src="img/hero/pool/fauvist-portrait-1.webp" alt="Student work from Fauvist Portrait"></a></figure>
+        <figure><a href="#lesson/letter-art"><img src="img/hero/pool/letter-art-1.webp" alt="Student work from Letter Art"></a></figure>
+        <figure><a href="#lesson/stained-glass-windows"><img src="img/hero/pool/stained-glass-windows-1.webp" alt="Student work from Stained Glass Windows"></a></figure>
       </div>
     </div>
   </section>
@@ -1404,6 +1408,39 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
 }, { threshold: 0.07 });
 document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+// ── HERO: student work rotates through the four frames ──
+const HERO_POOL = ['colorful-feelings-1', 'colorful-feelings-3', 'colorful-feelings-4', 'cubist-guitar-2', 'fauvist-portrait-1', 'fauvist-portrait-2', 'fauvist-portrait-3', 'fauvist-portrait-4', 'insect-jewelry-2', 'letter-art-1', 'letter-art-2', 'letter-art-3', 'letter-art-4', 'lunch-box-gargoyles-1', 'lunch-box-gargoyles-2', 'lunch-box-gargoyles-3', 'personal-container-1', 'personal-container-2', 'self-portraits-1', 'self-portraits-2', 'stained-glass-windows-1', 'stained-glass-windows-2', 'stone-figures-1', 'stone-figures-2', 'stone-figures-3', 'stone-figures-4', 'stone-figures-5', 'strange-tessellations-1', 'strange-tessellations-2', 'strange-tessellations-3', 'surrealist-collage-1', 'surrealist-collage-2', 'surrealist-collage-3', 'surrealist-collage-4', 'wallpaper-prints-1'];
+const heroFrames = [...document.querySelectorAll('.hero-wall figure')];
+const heroRecent = [];
+let heroLast = -1, heroVisible = true;
+function heroSwap() {
+  if (document.hidden || !heroVisible) return;
+  const showing = heroFrames.map(f => f.querySelector('img').src.split('/').pop().replace('.webp', ''));
+  const choices = HERO_POOL.filter(p => !showing.includes(p) && !heroRecent.includes(p));
+  const piece = choices[Math.floor(Math.random() * choices.length)];
+  let i; do { i = Math.floor(Math.random() * heroFrames.length); } while (i === heroLast);
+  heroLast = i;
+  heroRecent.push(piece); if (heroRecent.length > 12) heroRecent.shift();
+  const slug = piece.replace(/-\d+$/, '');
+  const next = new Image();
+  next.className = 'incoming';
+  next.alt = `Student work from ${LESSONS.find(l => l.slug === slug).title.replace(/[“”]/g, '')}`;
+  next.onload = () => {
+    const link = heroFrames[i].querySelector('a');
+    link.href = `#lesson/${slug}`;
+    link.append(next);
+    next.addEventListener('animationend', () => {
+      link.querySelectorAll('img:not(:last-child)').forEach(old => old.remove());
+      next.classList.remove('incoming');
+    }, { once: true });
+  };
+  next.src = `img/hero/pool/${piece}.webp`;
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(document.querySelector('.hero-wall'));
+  setInterval(heroSwap, 3200);
+}
 
 route();
 </script>

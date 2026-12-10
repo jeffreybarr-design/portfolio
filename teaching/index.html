@@ -1075,6 +1075,7 @@ const LESSONS = [
     quote: 'I told them that they would be making a fine contribution by giving up their unique piece for the whole school to see.' },
   { slug: 'fauvist-portrait', school: 'hm', grade: '4', title: 'Fauvist Portrait', time: '4 class periods',
     media: 'Tempera on illustration board', history: 'Fauvism: Matisse, The Green Stripe', cover: 'work-1',
+    workNote: 'Four students\' portraits, painted in bold, unexpected color.',
     focus: ['Color mixing', 'Observation'],
     summary: 'Working from hand mirrors, students drew their own faces, mixed their own paints, and painted the portraits in the wild, unnatural colors of Matisse\'s The Green Stripe.',
     quote: 'They really enjoyed painting unusual colors and showing each other their strange colored portraits.' },
@@ -1148,12 +1149,12 @@ const LESSONS = [
     quote: 'They pretended that they were swimming and looking at the bottom of the sea.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[1,1,1,1]},"letter-art":{"ex":[1],"work":[1,1,1,1]},"cave-paintings":{"ex":[],"work":[1,1,1,1]},"stained-glass-windows":{"ex":[1],"work":[1,1,1,1]},"lunch-box-gargoyles":{"ex":[],"work":[1,1,1,1]},"illuminated-letters":{"ex":[1],"work":[1,1,1,1]},"colorful-feelings":{"ex":[1],"work":[1,1,1,1]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
+const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[1,1,1,1]},"letter-art":{"ex":[1],"work":[1,1,1,1]},"cave-paintings":{"ex":[],"work":[1,1,1,1]},"stained-glass-windows":{"ex":[1],"work":[1,1,1,1]},"lunch-box-gargoyles":{"ex":[],"work":[1,1,1,1]},"illuminated-letters":{"ex":[1],"work":[1,1,1,1]},"colorful-feelings":{"ex":[1],"work":[1,1,1,1]},"fauvist-portrait":{"ex":[1],"work":[1,1,1,1]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
 
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
 // Card thumbnails (img/cards) are each lesson's cover photo cropped to the artwork; rebuild them when a cover changes.
-const IMG_VERSION = 18;
+const IMG_VERSION = 19;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

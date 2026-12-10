@@ -871,10 +871,10 @@ dialog {
         </div>
       </div>
       <div class="hero-wall" aria-label="Example pieces I made for my lessons">
-        <figure><img src="img/self-portraits/t-ex-1.webp" alt="Crayon self-portrait labeled Mr. Barr, kindergarten example"></figure>
-        <figure><img src="img/fauvist-portrait/t-ex-1.webp" alt="Fauvist self-portrait in green and orange tempera, 4th grade example"></figure>
-        <figure><img src="img/pop-tv/t-ex-1.webp" alt="Pop Art marker drawing of a hamburger surrounded by repeated colored lines, 1st grade example"></figure>
-        <figure><img src="img/stained-glass-windows/t-ex-1.webp" alt="Tissue paper stained glass window, 3rd grade example"></figure>
+        <figure><img src="img/hero/self-portraits.webp" alt="Crayon self-portrait labeled Mr. Barr, kindergarten example"></figure>
+        <figure><img src="img/hero/fauvist-portrait.webp" alt="Fauvist self-portrait in green and orange tempera, 4th grade example"></figure>
+        <figure><img src="img/hero/pop-tv.webp" alt="Pop Art marker drawing of a hamburger surrounded by repeated colored lines, 1st grade example"></figure>
+        <figure><img src="img/hero/stained-glass-windows.webp" alt="Tissue paper stained glass window, 3rd grade example"></figure>
       </div>
     </div>
   </section>
@@ -1098,7 +1098,7 @@ const LESSONS = [
     focus: ['Contour line', 'Group work'],
     summary: 'The class became a tribe of hunters and artists. They painted animal contours with sticks on crumpled brown paper, then lined the classroom walls with it to make a cave.' },
   { slug: 'pop-tv', school: 'hm', grade: '1', title: '“Pop” TV', time: '2 class periods',
-    media: 'Markers, construction paper, foil', history: 'Pop Art: Andy Warhol', cover: 'work-2',
+    media: 'Markers, construction paper, foil', history: 'Pop Art: Andy Warhol', cover: 'work-1',
     focus: ['Repetition', 'Pop Art'],
     summary: 'After looking at Warhol\'s soup cans, students drew a favorite food or toy and repeated colored lines around it until no white paper showed. Then they mounted it in a paper TV set with knobs and an antenna.',
     quote: 'She was proud of her son using something that he learned in class and applying it in his own work.' },
@@ -1144,11 +1144,11 @@ const LESSONS = [
     quote: 'They pretended that they were swimming and looking at the bottom of the sea.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[0.771],"work":[0.682,0.691,0.682,0.696]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
+const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
 
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
-const IMG_VERSION = 5;
+const IMG_VERSION = 6;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

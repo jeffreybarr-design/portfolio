@@ -185,31 +185,37 @@ nav.nav-hidden { transform: translateY(-100%); }
 .btn-ghost img { width: 20px; height: 20px; }
 
 /* Wall of example pieces, pinned at slight angles like a classroom display */
-.hero-wall {
+/* One piece of student work at a time; the next one peeks in, faded, from the right */
+.hero-reel {
   position: relative;
-  aspect-ratio: 1 / 1;
-  max-width: 600px;
   width: 100%;
+  max-width: 600px;
   justify-self: center;
+  overflow: hidden;
+  padding: 24px 0 24px 24px;
+  -webkit-mask-image: linear-gradient(to right, #000 66%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 66%, transparent 100%);
 }
-.hero-wall figure {
+.reel-stage { position: relative; aspect-ratio: 1 / 0.85; }
+.hero-reel figure {
   position: absolute;
-  width: 46%;
-  box-shadow: var(--effect-photo);
-  transition: transform 0.4s ease;
+  top: 0; left: 0;
+  width: 60%;
   background: #fff;
   padding: 10px;
+  box-shadow: var(--effect-photo);
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 1s ease;
 }
-.hero-wall figure a { display: block; position: relative; }
-.hero-wall figure img { display: block; width: 100%; aspect-ratio: 0.726; object-fit: cover; }
-/* A new piece fades in over the old one, then replaces it */
-.hero-wall figure img.incoming { position: absolute; inset: 0; height: 100%; animation: hero-in 1s ease forwards; }
-@keyframes hero-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
-.hero-wall figure:nth-child(1) { left: 2%;  top: 0;   transform: rotate(-6deg); }
-.hero-wall figure:nth-child(2) { right: 2%; top: 4%;  transform: rotate(5deg); }
-.hero-wall figure:nth-child(3) { left: 8%;  bottom: -8%; transform: rotate(4deg); }
-.hero-wall figure:nth-child(4) { right: 6%; bottom: -12%; transform: rotate(-4deg); }
-.hero-wall figure:hover { transform: rotate(0deg) scale(1.04); z-index: 2; }
+.hero-reel figure a { display: block; }
+.hero-reel figure img { display: block; width: 100%; aspect-ratio: 0.726; object-fit: cover; }
+.hero-reel figure[data-pos="current"] { z-index: 2; }
+.hero-reel figure[data-pos="next"]  { transform: translateX(112%) scale(0.88); opacity: 0.5; pointer-events: none; }
+.hero-reel figure[data-pos="enter"] { transform: translateX(224%) scale(0.88); opacity: 0; pointer-events: none; }
+.hero-reel figure[data-pos="out"]   { transform: translateX(-118%); opacity: 0; pointer-events: none; }
+.hero-reel figure.no-anim { transition: none; }
+.reel-caption { margin-top: 20px; font-size: 15px; color: var(--text-secondary); transition: opacity 0.4s ease; }
+.reel-caption a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 4px; }
+.reel-caption a:hover { text-decoration-color: #fff; }
 
 /* ═══════════════════════════════════════
    STATS STRIP
@@ -798,7 +804,7 @@ dialog {
 }
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 72px; padding-top: 120px; padding-bottom: 120px; }
-  .hero-wall { max-width: 440px; }
+  .hero-reel { max-width: 440px; }
   .lesson-hero-inner { padding-top: 40px; padding-bottom: 48px; }
 }
 @media (max-width: 640px) {
@@ -874,11 +880,13 @@ dialog {
           <a class="btn-ghost" href="jeff_barr_art_teacher_resume.pdf" target="_blank" rel="noopener"><img src="../icons/FilePdf.svg" alt="">Resume</a>
         </div>
       </div>
-      <div class="hero-wall" aria-label="Student work from my lessons">
-        <figure><a href="#lesson/self-portraits"><img src="img/hero/pool/self-portraits-1.webp" alt="Student work from Self Portraits"></a></figure>
-        <figure><a href="#lesson/fauvist-portrait"><img src="img/hero/pool/fauvist-portrait-1.webp" alt="Student work from Fauvist Portrait"></a></figure>
-        <figure><a href="#lesson/letter-art"><img src="img/hero/pool/letter-art-1.webp" alt="Student work from Letter Art"></a></figure>
-        <figure><a href="#lesson/stained-glass-windows"><img src="img/hero/pool/stained-glass-windows-1.webp" alt="Student work from Stained Glass Windows"></a></figure>
+      <div class="hero-reel" aria-label="Student work from my lessons">
+        <div class="reel-stage">
+          <figure data-pos="current"><a href="#lesson/fauvist-portrait"><img src="img/hero/pool/fauvist-portrait-1.webp" alt="Student work from Fauvist Portrait"></a></figure>
+          <figure data-pos="next" aria-hidden="true"><a href="#lesson/stained-glass-windows" tabindex="-1"><img src="img/hero/pool/stained-glass-windows-1.webp" alt=""></a></figure>
+          <figure data-pos="enter" aria-hidden="true"><a href="#lesson/letter-art" tabindex="-1"><img src="img/hero/pool/letter-art-1.webp" alt=""></a></figure>
+        </div>
+        <p class="reel-caption">Student work from <a href="#lesson/fauvist-portrait">Fauvist Portrait</a></p>
       </div>
     </div>
   </section>
@@ -1409,37 +1417,47 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.07 });
 document.querySelectorAll('.fi').forEach(el => obs.observe(el));
 
-// ── HERO: student work rotates through the four frames ──
+// ── HERO: a carousel of student work; the next piece peeks in from the right ──
 const HERO_POOL = ['colorful-feelings-1', 'colorful-feelings-3', 'colorful-feelings-4', 'cubist-guitar-2', 'fauvist-portrait-1', 'fauvist-portrait-2', 'fauvist-portrait-3', 'fauvist-portrait-4', 'insect-jewelry-2', 'letter-art-1', 'letter-art-2', 'letter-art-3', 'letter-art-4', 'lunch-box-gargoyles-1', 'lunch-box-gargoyles-2', 'lunch-box-gargoyles-3', 'personal-container-1', 'personal-container-2', 'self-portraits-1', 'self-portraits-2', 'stained-glass-windows-1', 'stained-glass-windows-2', 'stone-figures-1', 'stone-figures-2', 'stone-figures-3', 'stone-figures-4', 'stone-figures-5', 'strange-tessellations-1', 'strange-tessellations-2', 'strange-tessellations-3', 'surrealist-collage-1', 'surrealist-collage-2', 'surrealist-collage-3', 'surrealist-collage-4', 'wallpaper-prints-1'];
-const heroFrames = [...document.querySelectorAll('.hero-wall figure')];
-const heroRecent = [];
-let heroLast = -1, heroVisible = true;
-function heroSwap() {
-  if (document.hidden || !heroVisible) return;
-  const showing = heroFrames.map(f => f.querySelector('img').src.split('/').pop().replace('.webp', ''));
-  const choices = HERO_POOL.filter(p => !showing.includes(p) && !heroRecent.includes(p));
-  const piece = choices[Math.floor(Math.random() * choices.length)];
-  let i; do { i = Math.floor(Math.random() * heroFrames.length); } while (i === heroLast);
-  heroLast = i;
-  heroRecent.push(piece); if (heroRecent.length > 12) heroRecent.shift();
-  const slug = piece.replace(/-\d+$/, '');
-  const next = new Image();
-  next.className = 'incoming';
-  next.alt = `Student work from ${LESSONS.find(l => l.slug === slug).title.replace(/[“”]/g, '')}`;
-  next.onload = () => {
-    const link = heroFrames[i].querySelector('a');
-    link.href = `#lesson/${slug}`;
-    link.append(next);
-    next.addEventListener('animationend', () => {
-      link.querySelectorAll('img:not(:last-child)').forEach(old => old.remove());
-      next.classList.remove('incoming');
-    }, { once: true });
-  };
-  next.src = `img/hero/pool/${piece}.webp`;
+const reel = document.querySelector('.hero-reel');
+const reelSlides = [...reel.querySelectorAll('figure')];
+const reelCaption = reel.querySelector('.reel-caption');
+const slideAt = pos => reelSlides.find(f => f.dataset.pos === pos);
+const pieceSlug = piece => piece.replace(/-\d+$/, '');
+const lessonTitle = slug => LESSONS.find(l => l.slug === slug).title.replace(/[“”]/g, '');
+// Shuffle the rest of the pool after the three pieces already on the page
+const reelQueue = HERO_POOL.filter(p => !reelSlides.some(f => f.querySelector('img').src.endsWith(`/${p}.webp`)));
+for (let i = reelQueue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [reelQueue[i], reelQueue[j]] = [reelQueue[j], reelQueue[i]]; }
+let reelVisible = true;
+
+function reelAdvance() {
+  if (document.hidden || !reelVisible || reel.matches(':hover')) return;
+  const cur = slideAt('current'), next = slideAt('next'), spare = slideAt('enter');
+  cur.dataset.pos = 'out'; next.dataset.pos = 'current'; spare.dataset.pos = 'next';
+  // Only the piece in front is announced and reachable by keyboard
+  [cur, spare].forEach(f => { f.setAttribute('aria-hidden', 'true'); f.querySelector('a').tabIndex = -1; f.querySelector('img').alt = ''; });
+  const slug = new URL(next.querySelector('a').href).hash.replace('#lesson/', '');
+  next.removeAttribute('aria-hidden'); next.querySelector('a').removeAttribute('tabindex');
+  next.querySelector('img').alt = `Student work from ${lessonTitle(slug)}`;
+  reelCaption.style.opacity = 0;
+  setTimeout(() => {
+    reelCaption.innerHTML = `Student work from <a href="#lesson/${slug}">${esc(lessonTitle(slug))}</a>`;
+    reelCaption.style.opacity = 1;
+  }, 400);
+  // Once the old piece has slid away, load the following one into it and park it off to the right
+  cur.addEventListener('transitionend', () => {
+    const piece = reelQueue.shift(); reelQueue.push(piece);
+    cur.classList.add('no-anim');
+    cur.dataset.pos = 'enter';
+    cur.querySelector('a').href = `#lesson/${pieceSlug(piece)}`;
+    cur.querySelector('img').src = `img/hero/pool/${piece}.webp`;
+    cur.offsetWidth;
+    cur.classList.remove('no-anim');
+  }, { once: true });
 }
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(document.querySelector('.hero-wall'));
-  setInterval(heroSwap, 3200);
+  new IntersectionObserver(([e]) => { reelVisible = e.isIntersecting; }).observe(reel);
+  setInterval(reelAdvance, 4000);
 }
 
 route();

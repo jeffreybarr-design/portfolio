@@ -185,35 +185,33 @@ nav.nav-hidden { transform: translateY(-100%); }
 .btn-ghost img { width: 20px; height: 20px; }
 
 /* Wall of example pieces, pinned at slight angles like a classroom display */
-/* One piece of student work at a time; the next one peeks in, faded, from the right */
-.hero-reel {
-  position: relative;
-  width: 100%;
-  max-width: 600px;
-  justify-self: center;
-  overflow: hidden;
-  padding: 24px 0 24px 24px;
-  -webkit-mask-image: linear-gradient(to right, #000 66%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 66%, transparent 100%);
-}
-.reel-stage { position: relative; aspect-ratio: 1 / 0.85; }
+/* One piece of student work at a time, centered in the column; the next one peeks in,
+   faded, toward the screen edge (the hero clips it there) */
+.hero-reel { position: relative; width: 100%; max-width: 600px; justify-self: center; }
+.reel-stage { position: relative; aspect-ratio: 1 / 0.7; }
 .hero-reel figure {
   position: absolute;
-  top: 0; left: 0;
-  width: 60%;
-  background: #fff;
-  padding: 10px;
-  box-shadow: var(--effect-photo);
+  top: 0; left: 15%;
+  width: 70%;
+  border-radius: var(--r-16);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 1s ease;
 }
 .hero-reel figure a { display: block; }
-.hero-reel figure img { display: block; width: 100%; aspect-ratio: 0.726; object-fit: cover; }
+.hero-reel figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .hero-reel figure[data-pos="current"] { z-index: 2; }
-.hero-reel figure[data-pos="next"]  { transform: translateX(112%) scale(0.88); opacity: 0.5; pointer-events: none; }
-.hero-reel figure[data-pos="enter"] { transform: translateX(224%) scale(0.88); opacity: 0; pointer-events: none; }
-.hero-reel figure[data-pos="out"]   { transform: translateX(-118%); opacity: 0; pointer-events: none; }
+.hero-reel figure[data-pos="next"],
+.hero-reel figure[data-pos="enter"] {
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, #000 10%, transparent 75%);
+  mask-image: linear-gradient(to right, #000 10%, transparent 75%);
+}
+.hero-reel figure[data-pos="next"]  { transform: translateX(95%) scale(0.76); opacity: 0.5; }
+.hero-reel figure[data-pos="enter"] { transform: translateX(190%) scale(0.76); opacity: 0; }
+.hero-reel figure[data-pos="out"]   { transform: translateX(-35%) scale(0.92); opacity: 0; pointer-events: none; }
 .hero-reel figure.no-anim { transition: none; }
-.reel-caption { margin-top: 20px; font-size: 15px; color: var(--text-secondary); transition: opacity 0.4s ease; }
+.reel-caption { width: 70%; margin: 16px auto 0; font-size: 15px; color: var(--text-secondary); transition: opacity 0.4s ease; }
 .reel-caption a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 4px; }
 .reel-caption a:hover { text-decoration-color: #fff; }
 

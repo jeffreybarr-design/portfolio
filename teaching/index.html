@@ -110,7 +110,11 @@ nav.nav-hidden { transform: translateY(-100%); }
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--bg);
+  background:
+    linear-gradient(to bottom, transparent 70%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(19, 23, 28, 0.94) 0%, rgba(19, 23, 28, 0.82) 38%, rgba(19, 23, 28, 0.2) 72%, rgba(19, 23, 28, 0.05) 100%),
+    url(img/hero/stone-figure.webp) 70% 50% / cover no-repeat,
+    var(--bg);
 }
 .hero-inner {
   position: relative;
@@ -185,31 +189,6 @@ nav.nav-hidden { transform: translateY(-100%); }
 .btn-ghost img { width: 20px; height: 20px; }
 
 /* Wall of example pieces, pinned at slight angles like a classroom display */
-/* A wall of student work. Tiles swell like a magnifier around the pointer,
-   and a slower lens drifts across on its own when nobody is pointing */
-.hero-wall {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-  max-width: 560px;
-  justify-self: center;
-}
-.hero-wall a {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  border-radius: var(--r-8);
-  overflow: hidden;
-  background: #1F252D;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: tile-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  animation-delay: var(--d);
-}
-.hero-wall img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@keyframes tile-in { from { opacity: 0; transform: scale(0.3); } }
 
 /* ═══════════════════════════════════════
    STATS STRIP
@@ -798,7 +777,13 @@ dialog {
 }
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 72px; padding-top: 120px; padding-bottom: 120px; }
-  .hero-wall { max-width: 440px; }
+  /* The text sits over the figure on narrow screens, so dim the photo evenly */
+  .hero {
+    background:
+      linear-gradient(to bottom, rgba(19, 23, 28, 0.55) 0%, rgba(19, 23, 28, 0.8) 55%, var(--bg) 100%),
+      url(img/hero/stone-figure.webp) 68% 50% / cover no-repeat,
+      var(--bg);
+  }
   .lesson-hero-inner { padding-top: 40px; padding-bottom: 48px; }
 }
 @media (max-width: 640px) {
@@ -874,7 +859,6 @@ dialog {
           <a class="btn-ghost" href="jeff_barr_art_teacher_resume.pdf" target="_blank" rel="noopener"><img src="../icons/FilePdf.svg" alt="">Resume</a>
         </div>
       </div>
-      <div class="hero-wall" aria-label="Student work from my lessons"></div>
     </div>
   </section>
 
@@ -1403,50 +1387,6 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
 }, { threshold: 0.07 });
 document.querySelectorAll('.fi').forEach(el => obs.observe(el));
-
-// ── HERO: a wall of student work with a magnifier lens ──
-const HERO_POOL = ['colorful-feelings-1', 'colorful-feelings-3', 'colorful-feelings-4', 'cubist-guitar-2', 'fauvist-portrait-1', 'fauvist-portrait-2', 'fauvist-portrait-3', 'fauvist-portrait-4', 'insect-jewelry-2', 'letter-art-1', 'letter-art-2', 'letter-art-3', 'letter-art-4', 'lunch-box-gargoyles-1', 'lunch-box-gargoyles-2', 'lunch-box-gargoyles-3', 'personal-container-1', 'personal-container-2', 'pop-tv-1', 'self-portraits-1', 'self-portraits-2', 'stained-glass-windows-1', 'stained-glass-windows-2', 'stone-figures-1', 'stone-figures-2', 'stone-figures-3', 'stone-figures-4', 'stone-figures-5', 'strange-tessellations-1', 'strange-tessellations-2', 'strange-tessellations-3', 'surrealist-collage-1', 'surrealist-collage-2', 'surrealist-collage-3', 'surrealist-collage-4', 'wallpaper-prints-1'];
-const wall = document.querySelector('.hero-wall');
-const COLS = 6, ROWS = 6;
-const wallPieces = [...HERO_POOL];
-for (let i = wallPieces.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wallPieces[i], wallPieces[j]] = [wallPieces[j], wallPieces[i]]; }
-while (wallPieces.length < COLS * ROWS) wallPieces.push(wallPieces[wallPieces.length % HERO_POOL.length]);
-wall.innerHTML = wallPieces.slice(0, COLS * ROWS).map((piece, i) => {
-  const slug = piece.replace(/-\d+$/, '');
-  const title = esc(LESSONS.find(l => l.slug === slug).title.replace(/[“”]/g, ''));
-  const ripple = (i % COLS + Math.floor(i / COLS)) * 45;  // tiles arrive in a diagonal wave
-  return `<a href="#lesson/${slug}" title="${title}" style="--d:${ripple}ms"><img src="img/hero/tiles/${piece}.webp" alt="Student work from ${title}"></a>`;
-}).join('');
-
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const tiles = [...wall.children];
-  let pointer = null, wallVisible = true, t0 = performance.now();
-  // Scale each tile by its distance from the lens: big under it, easing off over a couple of tiles
-  function magnify(x, y, strength) {
-    const size = tiles[0].offsetWidth, reach = size * 1.7;
-    tiles.forEach(t => {
-      const dx = t.offsetLeft + size / 2 - x, dy = t.offsetTop + size / 2 - y;
-      const s = 1 + strength * Math.exp(-(dx * dx + dy * dy) / (reach * reach));
-      t.style.transform = `scale(${s.toFixed(3)})`;
-      t.style.zIndex = Math.round(s * 10);
-    });
-  }
-  wall.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = wall.getBoundingClientRect();
-    pointer = [e.clientX - r.left, e.clientY - r.top];
-    magnify(...pointer, 1.1);
-  });
-  wall.addEventListener('pointerleave', () => { pointer = null; });
-  new IntersectionObserver(([e]) => { wallVisible = e.isIntersecting; }).observe(wall);
-  // The drifting lens: a slow figure-eight across the wall once the tiles have arrived
-  (function drift(now) {
-    requestAnimationFrame(drift);
-    if (pointer || !wallVisible || document.hidden || now - t0 < 1800) return;
-    const w = wall.offsetWidth, h = wall.offsetHeight, t = (now - t0) / 1000;
-    magnify(w / 2 + Math.sin(t * 0.37) * w * 0.38, h / 2 + Math.sin(t * 0.53) * h * 0.38, 0.55);
-  })(t0);
-}
 
 route();
 </script>

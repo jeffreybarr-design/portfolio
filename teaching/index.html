@@ -1151,7 +1151,7 @@ const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
 // Card thumbnails (img/cards) are each lesson's cover photo cropped to the artwork; rebuild them when a cover changes.
-const IMG_VERSION = 13;
+const IMG_VERSION = 14;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

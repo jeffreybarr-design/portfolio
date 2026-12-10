@@ -157,6 +157,8 @@ nav.nav-hidden { transform: translateY(-100%); }
   text-wrap: balance;
 }
 .hero-title span { display: block; }
+/* Desktop: one line per sentence; the first runs a little past the column into the darkened photo */
+@media (min-width: 1100px) { .hero-title { max-width: none; white-space: nowrap; } }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .btn-cta {
   display: inline-flex;

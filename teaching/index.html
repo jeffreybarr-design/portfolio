@@ -1069,7 +1069,7 @@ const LESSONS = [
     summary: 'After discussing Dalí\'s The Persistence of Memory, students built dream-like collages from magazine pictures and wrote a story about each one. Some read theirs aloud to the class.',
     quote: 'Some students were reluctant to write, but I told them that art was more than making something. It was also being able to write and talk about it as well.' },
   { slug: 'colorful-feelings', school: 'hm', grade: '4', title: 'Colorful Feelings', time: '3 class periods',
-    media: 'Carved crayon tiles, rubbings', history: 'Expressionism: Kandinsky, Munch, Kollwitz', cover: 'work-3',
+    media: 'Carved crayon tiles, rubbings', history: 'Expressionism: Kandinsky, Munch, Kollwitz', cover: 'work-1',
     focus: ['Line & texture', 'Emotion'],
     summary: 'Students carved expressive lines into melted-crayon tiles with linoleum cutters and pulled rubbings from them. The tiles were then assembled into a display for the whole school.',
     quote: 'I told them that they would be making a fine contribution by giving up their unique piece for the whole school to see.' },
@@ -1148,12 +1148,12 @@ const LESSONS = [
     quote: 'They pretended that they were swimming and looking at the bottom of the sea.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[1,1,1,1]},"letter-art":{"ex":[1],"work":[1,1,1,1]},"cave-paintings":{"ex":[],"work":[1,1,1,1]},"stained-glass-windows":{"ex":[1],"work":[1,1,1,1]},"lunch-box-gargoyles":{"ex":[],"work":[1,1,1,1]},"illuminated-letters":{"ex":[1],"work":[1,1,1,1]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
+const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[1],"work":[1,1,1]},"journey-into-the-future":{"ex":[1],"work":[1,1,1,1]},"cubist-guitar":{"ex":[],"work":[1,1,1,1]},"letter-art":{"ex":[1],"work":[1,1,1,1]},"cave-paintings":{"ex":[],"work":[1,1,1,1]},"stained-glass-windows":{"ex":[1],"work":[1,1,1,1]},"lunch-box-gargoyles":{"ex":[],"work":[1,1,1,1]},"illuminated-letters":{"ex":[1],"work":[1,1,1,1]},"colorful-feelings":{"ex":[1],"work":[1,1,1,1]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
 
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
 // Card thumbnails (img/cards) are each lesson's cover photo cropped to the artwork; rebuild them when a cover changes.
-const IMG_VERSION = 17;
+const IMG_VERSION = 18;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

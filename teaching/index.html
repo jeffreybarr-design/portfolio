@@ -185,35 +185,31 @@ nav.nav-hidden { transform: translateY(-100%); }
 .btn-ghost img { width: 20px; height: 20px; }
 
 /* Wall of example pieces, pinned at slight angles like a classroom display */
-/* One piece of student work at a time, centered in the column; the next one peeks in,
-   faded, toward the screen edge (the hero clips it there) */
-.hero-reel { position: relative; width: 100%; max-width: 600px; justify-self: center; }
-.reel-stage { position: relative; aspect-ratio: 1 / 0.7; }
-.hero-reel figure {
-  position: absolute;
-  top: 0; left: 15%;
-  width: 70%;
-  border-radius: var(--r-16);
+/* A wall of student work. Tiles swell like a magnifier around the pointer,
+   and a slower lens drifts across on its own when nobody is pointing */
+.hero-wall {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+}
+.hero-wall a {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--r-8);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 1s ease;
+  background: #1F252D;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: tile-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--d);
 }
-.hero-reel figure a { display: block; }
-.hero-reel figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-.hero-reel figure[data-pos="current"] { z-index: 2; }
-.hero-reel figure[data-pos="next"],
-.hero-reel figure[data-pos="enter"] {
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, #000 10%, transparent 75%);
-  mask-image: linear-gradient(to right, #000 10%, transparent 75%);
-}
-.hero-reel figure[data-pos="next"]  { transform: translateX(95%) scale(0.76); opacity: 0.5; }
-.hero-reel figure[data-pos="enter"] { transform: translateX(190%) scale(0.76); opacity: 0; }
-.hero-reel figure[data-pos="out"]   { transform: translateX(-35%) scale(0.92); opacity: 0; pointer-events: none; }
-.hero-reel figure.no-anim { transition: none; }
-.reel-caption { width: 70%; margin: 16px auto 0; font-size: 15px; color: var(--text-secondary); transition: opacity 0.4s ease; }
-.reel-caption a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 4px; }
-.reel-caption a:hover { text-decoration-color: #fff; }
+.hero-wall img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes tile-in { from { opacity: 0; transform: scale(0.3); } }
 
 /* ═══════════════════════════════════════
    STATS STRIP
@@ -802,7 +798,7 @@ dialog {
 }
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 72px; padding-top: 120px; padding-bottom: 120px; }
-  .hero-reel { max-width: 440px; }
+  .hero-wall { max-width: 440px; }
   .lesson-hero-inner { padding-top: 40px; padding-bottom: 48px; }
 }
 @media (max-width: 640px) {
@@ -878,14 +874,7 @@ dialog {
           <a class="btn-ghost" href="jeff_barr_art_teacher_resume.pdf" target="_blank" rel="noopener"><img src="../icons/FilePdf.svg" alt="">Resume</a>
         </div>
       </div>
-      <div class="hero-reel" aria-label="Student work from my lessons">
-        <div class="reel-stage">
-          <figure data-pos="current"><a href="#lesson/fauvist-portrait"><img src="img/hero/pool/fauvist-portrait-1.webp" alt="Student work from Fauvist Portrait"></a></figure>
-          <figure data-pos="next" aria-hidden="true"><a href="#lesson/stained-glass-windows" tabindex="-1"><img src="img/hero/pool/stained-glass-windows-1.webp" alt=""></a></figure>
-          <figure data-pos="enter" aria-hidden="true"><a href="#lesson/letter-art" tabindex="-1"><img src="img/hero/pool/letter-art-1.webp" alt=""></a></figure>
-        </div>
-        <p class="reel-caption">Student work from <a href="#lesson/fauvist-portrait">Fauvist Portrait</a></p>
-      </div>
+      <div class="hero-wall" aria-label="Student work from my lessons"></div>
     </div>
   </section>
 
@@ -1415,47 +1404,48 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.07 });
 document.querySelectorAll('.fi').forEach(el => obs.observe(el));
 
-// ── HERO: a carousel of student work; the next piece peeks in from the right ──
-const HERO_POOL = ['colorful-feelings-1', 'colorful-feelings-3', 'colorful-feelings-4', 'cubist-guitar-2', 'fauvist-portrait-1', 'fauvist-portrait-2', 'fauvist-portrait-3', 'fauvist-portrait-4', 'insect-jewelry-2', 'letter-art-1', 'letter-art-2', 'letter-art-3', 'letter-art-4', 'lunch-box-gargoyles-1', 'lunch-box-gargoyles-2', 'lunch-box-gargoyles-3', 'personal-container-1', 'personal-container-2', 'self-portraits-1', 'self-portraits-2', 'stained-glass-windows-1', 'stained-glass-windows-2', 'stone-figures-1', 'stone-figures-2', 'stone-figures-3', 'stone-figures-4', 'stone-figures-5', 'strange-tessellations-1', 'strange-tessellations-2', 'strange-tessellations-3', 'surrealist-collage-1', 'surrealist-collage-2', 'surrealist-collage-3', 'surrealist-collage-4', 'wallpaper-prints-1'];
-const reel = document.querySelector('.hero-reel');
-const reelSlides = [...reel.querySelectorAll('figure')];
-const reelCaption = reel.querySelector('.reel-caption');
-const slideAt = pos => reelSlides.find(f => f.dataset.pos === pos);
-const pieceSlug = piece => piece.replace(/-\d+$/, '');
-const lessonTitle = slug => LESSONS.find(l => l.slug === slug).title.replace(/[“”]/g, '');
-// Shuffle the rest of the pool after the three pieces already on the page
-const reelQueue = HERO_POOL.filter(p => !reelSlides.some(f => f.querySelector('img').src.endsWith(`/${p}.webp`)));
-for (let i = reelQueue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [reelQueue[i], reelQueue[j]] = [reelQueue[j], reelQueue[i]]; }
-let reelVisible = true;
+// ── HERO: a wall of student work with a magnifier lens ──
+const HERO_POOL = ['colorful-feelings-1', 'colorful-feelings-3', 'colorful-feelings-4', 'cubist-guitar-2', 'fauvist-portrait-1', 'fauvist-portrait-2', 'fauvist-portrait-3', 'fauvist-portrait-4', 'insect-jewelry-2', 'letter-art-1', 'letter-art-2', 'letter-art-3', 'letter-art-4', 'lunch-box-gargoyles-1', 'lunch-box-gargoyles-2', 'lunch-box-gargoyles-3', 'personal-container-1', 'personal-container-2', 'pop-tv-1', 'self-portraits-1', 'self-portraits-2', 'stained-glass-windows-1', 'stained-glass-windows-2', 'stone-figures-1', 'stone-figures-2', 'stone-figures-3', 'stone-figures-4', 'stone-figures-5', 'strange-tessellations-1', 'strange-tessellations-2', 'strange-tessellations-3', 'surrealist-collage-1', 'surrealist-collage-2', 'surrealist-collage-3', 'surrealist-collage-4', 'wallpaper-prints-1'];
+const wall = document.querySelector('.hero-wall');
+const COLS = 6, ROWS = 6;
+const wallPieces = [...HERO_POOL];
+for (let i = wallPieces.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wallPieces[i], wallPieces[j]] = [wallPieces[j], wallPieces[i]]; }
+while (wallPieces.length < COLS * ROWS) wallPieces.push(wallPieces[wallPieces.length % HERO_POOL.length]);
+wall.innerHTML = wallPieces.slice(0, COLS * ROWS).map((piece, i) => {
+  const slug = piece.replace(/-\d+$/, '');
+  const title = esc(LESSONS.find(l => l.slug === slug).title.replace(/[“”]/g, ''));
+  const ripple = (i % COLS + Math.floor(i / COLS)) * 45;  // tiles arrive in a diagonal wave
+  return `<a href="#lesson/${slug}" title="${title}" style="--d:${ripple}ms"><img src="img/hero/tiles/${piece}.webp" alt="Student work from ${title}"></a>`;
+}).join('');
 
-function reelAdvance() {
-  if (document.hidden || !reelVisible || reel.matches(':hover')) return;
-  const cur = slideAt('current'), next = slideAt('next'), spare = slideAt('enter');
-  cur.dataset.pos = 'out'; next.dataset.pos = 'current'; spare.dataset.pos = 'next';
-  // Only the piece in front is announced and reachable by keyboard
-  [cur, spare].forEach(f => { f.setAttribute('aria-hidden', 'true'); f.querySelector('a').tabIndex = -1; f.querySelector('img').alt = ''; });
-  const slug = new URL(next.querySelector('a').href).hash.replace('#lesson/', '');
-  next.removeAttribute('aria-hidden'); next.querySelector('a').removeAttribute('tabindex');
-  next.querySelector('img').alt = `Student work from ${lessonTitle(slug)}`;
-  reelCaption.style.opacity = 0;
-  setTimeout(() => {
-    reelCaption.innerHTML = `Student work from <a href="#lesson/${slug}">${esc(lessonTitle(slug))}</a>`;
-    reelCaption.style.opacity = 1;
-  }, 400);
-  // Once the old piece has slid away, load the following one into it and park it off to the right
-  cur.addEventListener('transitionend', () => {
-    const piece = reelQueue.shift(); reelQueue.push(piece);
-    cur.classList.add('no-anim');
-    cur.dataset.pos = 'enter';
-    cur.querySelector('a').href = `#lesson/${pieceSlug(piece)}`;
-    cur.querySelector('img').src = `img/hero/pool/${piece}.webp`;
-    cur.offsetWidth;
-    cur.classList.remove('no-anim');
-  }, { once: true });
-}
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  new IntersectionObserver(([e]) => { reelVisible = e.isIntersecting; }).observe(reel);
-  setInterval(reelAdvance, 4000);
+  const tiles = [...wall.children];
+  let pointer = null, wallVisible = true, t0 = performance.now();
+  // Scale each tile by its distance from the lens: big under it, easing off over a couple of tiles
+  function magnify(x, y, strength) {
+    const size = tiles[0].offsetWidth, reach = size * 1.7;
+    tiles.forEach(t => {
+      const dx = t.offsetLeft + size / 2 - x, dy = t.offsetTop + size / 2 - y;
+      const s = 1 + strength * Math.exp(-(dx * dx + dy * dy) / (reach * reach));
+      t.style.transform = `scale(${s.toFixed(3)})`;
+      t.style.zIndex = Math.round(s * 10);
+    });
+  }
+  wall.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = wall.getBoundingClientRect();
+    pointer = [e.clientX - r.left, e.clientY - r.top];
+    magnify(...pointer, 1.1);
+  });
+  wall.addEventListener('pointerleave', () => { pointer = null; });
+  new IntersectionObserver(([e]) => { wallVisible = e.isIntersecting; }).observe(wall);
+  // The drifting lens: a slow figure-eight across the wall once the tiles have arrived
+  (function drift(now) {
+    requestAnimationFrame(drift);
+    if (pointer || !wallVisible || document.hidden || now - t0 < 1800) return;
+    const w = wall.offsetWidth, h = wall.offsetHeight, t = (now - t0) / 1000;
+    magnify(w / 2 + Math.sin(t * 0.37) * w * 0.38, h / 2 + Math.sin(t * 0.53) * h * 0.38, 0.55);
+  })(t0);
 }
 
 route();

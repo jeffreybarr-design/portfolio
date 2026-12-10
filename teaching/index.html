@@ -1031,7 +1031,8 @@ const SCHOOLS = {
 
 const LESSONS = [
   { slug: 'insect-jewelry', school: 'gh', grade: 'HS', title: 'Insect Jewelry', time: '3 weeks',
-    media: 'Sawn, filed and soldered metal', history: 'Native American jewelry making', cover: 'work-1', course: 'Jewelry I',
+    media: 'Sawn, filed and soldered metal', history: 'Native American jewelry making', cover: 'work-2', course: 'Jewelry I',
+    workNote: 'Finished insect pieces, the jewelry studio with the safety posters, and a student polishing at the buffing wheel.',
     focus: ['Elements & principles of design', 'Studio safety'],
     summary: 'Students researched an insect, sketched thumbnail designs, and sawed, filed, soldered, and polished a metal piece. Along the way they made safety posters, kept journals, took a tools test, and wrote a self-evaluation.' },
   { slug: 'personal-container', school: 'gh', grade: 'HS', title: 'Personal Container', time: '7 class periods',
@@ -1129,11 +1130,11 @@ const LESSONS = [
     quote: 'If I could do this lesson again, I would have spent more time on shading techniques.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[],"work":[0.726,1.449,1.438]},"self-portraits":{"ex":[0.776],"work":[0.691]},"the-talent-show":{"ex":[0.725],"work":[0.662,0.676,1.461]},"my-talent":{"ex":[0.769],"work":[0.659,0.676,1.455]},"under-the-sea":{"ex":[0.772],"work":[0.662,0.68,1.464]},"pop-tv":{"ex":[0.771],"work":[0.682,0.691,0.682,0.696]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1.512,1.512,1.512,1.512,1.512]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1.512,1.512,1.512,1.512,1.512,1.512,1.512]}};
+const ASPECT = {"wallpaper-prints":{"ex":[],"work":[0.726,1.449,1.438]},"self-portraits":{"ex":[0.776],"work":[0.691]},"the-talent-show":{"ex":[0.725],"work":[0.662,0.676,1.461]},"my-talent":{"ex":[0.769],"work":[0.659,0.676,1.455]},"under-the-sea":{"ex":[0.772],"work":[0.662,0.68,1.464]},"pop-tv":{"ex":[0.771],"work":[0.682,0.691,0.682,0.696]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1.512,1.512,1.512,1.512,1.512,1.512,1.512]}};
 
 const gradeLabel = l => l.grade === 'HS' ? `High School · ${l.course}` : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
-const IMG_VERSION = 2;
+const IMG_VERSION = 3;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

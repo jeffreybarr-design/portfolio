@@ -32,8 +32,8 @@
   --text-muted: #6C798D;
 
   --effect-card: 0px 4px 10px 0px rgba(0,0,0,0.1);
-  --effect-card-hover: 6px 6px 0px 0px #15CEE2, -6px -6px 0px 0px #EE2025;
-  --effect-photo: -10px -10px 0px 0px #EE2025, 10px 10px 0px 0px #15CEE2;
+  --effect-card-hover: 0px 12px 28px 0px rgba(0,0,0,0.14);
+  --effect-photo: 0px 16px 40px 0px rgba(0,0,0,0.5);
 
   --r-8: 8px; --r-16: 16px; --r-full: 999px;
   --font-display: 'DM Sans', sans-serif;
@@ -112,13 +112,6 @@ nav.nav-hidden { transform: translateY(-100%); }
   overflow: hidden;
   background: var(--bg);
 }
-.hero-bg-red, .hero-bg-blue {
-  position: absolute;
-  bottom: -20%;
-  pointer-events: none;
-}
-.hero-bg-red { right: -15%; width: 80%; }
-.hero-bg-blue { left: -15%; width: 70%; }
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -205,6 +198,7 @@ nav.nav-hidden { transform: translateY(-100%); }
   box-shadow: var(--effect-photo);
   transition: transform 0.4s ease;
   background: #fff;
+  padding: 10px;
 }
 .hero-wall figure img { width: 100%; aspect-ratio: 0.726; object-fit: cover; }
 .hero-wall figure:nth-child(1) { left: 2%;  top: 0;   transform: rotate(-6deg); }
@@ -400,7 +394,6 @@ nav.nav-hidden { transform: translateY(-100%); }
   width: 12px; height: 12px;
   border-radius: 50%;
   background: var(--glitch-red);
-  box-shadow: 2px 0 0 var(--glitch-cyan);
 }
 .tl-years { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
 .tl-role { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.3; margin: 4px 0 2px; }
@@ -436,9 +429,6 @@ footer {
   overflow: hidden;
   scroll-margin-top: 72px;
 }
-.footer-bg-red, .footer-bg-blue { position: absolute; bottom: -60%; pointer-events: none; opacity: 0.8; }
-.footer-bg-red { right: -20%; width: 70%; }
-.footer-bg-blue { left: -20%; width: 60%; }
 .footer-inner {
   position: relative;
   z-index: 1;
@@ -535,9 +525,6 @@ dialog {
   position: relative;
   overflow: hidden;
 }
-.lesson-hero .bg { position: absolute; bottom: -70%; pointer-events: none; opacity: 0.7; }
-.lesson-hero .bg.red { right: -20%; width: 70%; }
-.lesson-hero .bg.blue { left: -25%; width: 60%; }
 .lesson-hero-inner {
   position: relative;
   z-index: 1;
@@ -576,7 +563,6 @@ dialog {
   left: 0; top: 24px; bottom: 24px;
   width: 4px;
   background: var(--glitch-red);
-  box-shadow: 4px 0 0 var(--glitch-cyan);
   border-radius: 0 2px 2px 0;
 }
 .reflection .fact-label { color: var(--text-muted); margin-bottom: 12px; }
@@ -606,7 +592,7 @@ dialog {
   box-shadow: var(--effect-card);
   transition: box-shadow 0.25s, transform 0.2s;
 }
-.gallery button:hover { box-shadow: 4px 4px 0 var(--glitch-cyan), -4px -4px 0 var(--glitch-red); transform: translateY(-2px); }
+.gallery button:hover { box-shadow: var(--effect-card-hover); transform: translateY(-2px); }
 .gallery img { width: 100%; height: auto; }
 .gallery.grid { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .gallery.grid button { margin-bottom: 0; }
@@ -735,7 +721,6 @@ dialog {
   color: var(--text-dark);
   padding-left: 28px;
   border-left: 3px solid var(--glitch-red);
-  box-shadow: -3px 0 0 var(--glitch-cyan);
 }
 
 /* ═══════════════════════════════════════
@@ -861,8 +846,6 @@ dialog {
 <main>
   <!-- HERO -->
   <section class="hero" id="top">
-    <img class="hero-bg-red" src="../red.svg" alt="">
-    <img class="hero-bg-blue" src="../blue.svg" alt="">
     <div class="hero-inner">
       <div>
         <h1 class="hero-name">Jeff Barr</h1>
@@ -904,7 +887,6 @@ dialog {
 
   <!-- APPROACH -->
   <section class="approach" id="approach">
-    <img class="footer-bg-blue" src="../blue.svg" alt="" style="bottom:-40%">
     <div class="container" style="position:relative;z-index:1">
       <p class="section-eyebrow fi">How I teach</p>
       <h2 class="section-title fi">Approach</h2>
@@ -1004,8 +986,6 @@ dialog {
 
 <!-- FOOTER -->
 <footer id="contact">
-  <img class="footer-bg-red" src="../red.svg" alt="">
-  <img class="footer-bg-blue" src="../blue.svg" alt="">
   <div class="footer-inner">
     <div>
       <p class="footer-cta">Let's talk about your art program.</p>
@@ -1194,7 +1174,6 @@ function renderLesson(l) {
   const a = ASPECT[l.slug];
   lessonContent.innerHTML = `
     <header class="lesson-hero">
-      <img class="bg red" src="../red.svg" alt=""><img class="bg blue" src="../blue.svg" alt="">
       <div class="lesson-hero-inner">
         <div>
           <p class="lesson-grade">${gradeLabel(l)} · ${SCHOOLS[l.school].name}</p>

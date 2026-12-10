@@ -595,6 +595,19 @@ dialog {
 }
 .gallery button:hover { box-shadow: var(--effect-card-hover); transform: translateY(-2px); }
 .gallery img { width: 100%; height: auto; }
+.gallery button { position: relative; }
+.photo-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(19, 23, 28, 0.82);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  pointer-events: none;
+}
 .gallery.grid { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .gallery.grid button { margin-bottom: 0; }
 
@@ -1106,7 +1119,7 @@ const LESSONS = [
     summary: 'Inspired by a visiting illustrator\'s alphabet book, students drew the first letter of their name and filled the page with overlapping objects that start with the same letter.',
     quote: 'I felt that the first grade students really enjoyed my lessons and learned a great deal of art theory and history.' },
   { slug: 'wallpaper-prints', school: 'hm', grade: 'K', title: 'Wallpaper Prints', time: '2 class periods',
-    media: 'Sponge printing, tempera', history: 'Pattern in wallpaper design', cover: 'work-3',
+    media: 'Sponge printing, tempera', history: 'Pattern in wallpaper design', cover: 'work-1',
     focus: ['Pattern', 'Collaboration'],
     summary: 'Students moved in a follow-the-leader line around long sheets of paper on the floor, sponge-printing shapes until the class had built a shared wallpaper pattern. It hung in the hallway.',
     quote: 'The students were too interested in the task at hand to create any disruptions.' },
@@ -1132,11 +1145,11 @@ const LESSONS = [
     quote: 'They pretended that they were swimming and looking at the bottom of the sea.' },
 ];
 
-const ASPECT = {"wallpaper-prints":{"ex":[],"work":[0.726,1.449,1.438]},"self-portraits":{"ex":[0.776],"work":[0.691]},"the-talent-show":{"ex":[0.725],"work":[0.662,0.676,1.461]},"my-talent":{"ex":[0.769],"work":[0.659,0.676,1.455]},"under-the-sea":{"ex":[0.772],"work":[0.662,0.68,1.464]},"pop-tv":{"ex":[0.771],"work":[0.682,0.691,0.682,0.696]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
+const ASPECT = {"wallpaper-prints":{"ex":[1],"work":[1,1]},"self-portraits":{"ex":[1],"work":[1,1,1,1]},"the-talent-show":{"ex":[1],"work":[1,1,1]},"my-talent":{"ex":[1],"work":[1,1,1]},"under-the-sea":{"ex":[1],"work":[1,1,1]},"pop-tv":{"ex":[0.771],"work":[0.682,0.691,0.682,0.696]},"journey-into-the-future":{"ex":[0.759],"work":[0.671,0.671,0.672,0.689]},"cubist-guitar":{"ex":[],"work":[0.676,0.676,0.667,0.667]},"letter-art":{"ex":[0.768],"work":[0.667,0.667,0.657,0.657]},"cave-paintings":{"ex":[],"work":[0.671,0.671,0.667,0.667]},"stained-glass-windows":{"ex":[0.731],"work":[0.703,0.668,0.778,0.689]},"lunch-box-gargoyles":{"ex":[],"work":[0.681,0.681,0.662,0.662]},"illuminated-letters":{"ex":[0.726],"work":[0.676,0.676,0.656,0.671]},"colorful-feelings":{"ex":[0.716],"work":[0.671,0.671,0.662,0.662]},"fauvist-portrait":{"ex":[0.767],"work":[0.676,0.676,0.662,0.662]},"surrealist-collage":{"ex":[],"work":[0.662,0.705,0.662,0.662]},"strange-tessellations":{"ex":[0.726,0.687],"work":[0.671,0.671,0.667,0.667]},"insect-jewelry":{"ex":[],"work":[1,1,1,1,1]},"personal-container":{"ex":[],"work":[1,1,1,1,1,1]},"stone-figures":{"ex":[],"work":[1,1,1,1,1,1]}};
 
 const gradeLabel = l => l.grade === 'HS' ? l.course : l.grade === 'K' ? 'Kindergarten' : `Grade ${l.grade}`;
 // Bump IMG_VERSION whenever image files are replaced so browsers and Cloudflare fetch the new ones.
-const IMG_VERSION = 4;
+const IMG_VERSION = 5;
 const img = (slug, name, thumb) => `img/${slug}/${thumb ? 't-' : ''}${name}.webp?v=${IMG_VERSION}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -1164,13 +1177,28 @@ const lessonDlg = document.getElementById('lesson');
 const lessonContent = document.getElementById('lesson-content');
 let current = -1;
 
-function galleryHTML(l, role) {
+// My example leads the student work as one set of photos: [role, index within role, aspect].
+const ROLE_NAMES = { ex: 'My example', work: 'Student work' };
+const photos = l => ['ex', 'work'].flatMap(role => ASPECT[l.slug][role].map((a, i) => [role, i, a]));
+const photoName = (l, role, i) => {
+  const n = ASPECT[l.slug][role].length;
+  return role === 'ex' ? ROLE_NAMES.ex + (n > 1 ? ` ${i + 1}` : '') : `${ROLE_NAMES.work} ${i + 1} of ${n}`;
+};
+
+function galleryHTML(l) {
   // Square photo sets read left to right in an even grid; mixed shapes use the masonry columns.
-  const square = ASPECT[l.slug][role].every(a => a === 1);
-  return `<div class="gallery${square ? ' grid' : ''}">${ASPECT[l.slug][role].map((a, i) =>
-    `<button data-view="${role}" data-i="${i}" aria-label="Enlarge image ${i + 1}">
+  const list = photos(l);
+  const square = list.every(p => p[2] === 1);
+  return `<div class="gallery${square ? ' grid' : ''}">${list.map(([role, i, a], k) =>
+    `<button data-view="${k}" aria-label="Enlarge ${photoName(l, role, i)}">
+       ${role === 'ex' ? `<span class="photo-tag">${ROLE_NAMES.ex}</span>` : ''}
        <img src="${img(l.slug, `${role}-${i + 1}`, true)}" alt="" loading="lazy" style="aspect-ratio:${a}">
      </button>`).join('')}</div>`;
+}
+
+function galleryNote(l) {
+  const note = l.workNote ?? (l.school === 'hm' ? 'Finished pieces and the displays they went up in around the school.' : 'Finished pieces and the studio where they were made.');
+  return ASPECT[l.slug].ex.length ? `The example I made to introduce the lesson, then ${note[0].toLowerCase()}${note.slice(1)}` : note;
 }
 
 function renderLesson(l) {
@@ -1193,14 +1221,10 @@ function renderLesson(l) {
       </div>
       ${l.quote ? `<figure class="reflection"><figcaption class="fact-label">From my lesson evaluation</figcaption>
         <blockquote>“${esc(l.quote)}”</blockquote></figure>` : ''}
-      ${a.ex.length ? `<section class="gallery-block">
-        <div class="gallery-head"><h3>My example</h3></div>
-        <p class="gallery-note">The piece I made to introduce the lesson and demonstrate the technique.</p>
-        ${galleryHTML(l, 'ex')}</section>` : ''}
       <section class="gallery-block">
-        <div class="gallery-head"><h3>Student work</h3><span class="gallery-count">${a.work.length} photos</span></div>
-        <p class="gallery-note">${l.workNote ?? (l.school === 'hm' ? 'Finished pieces and the displays they went up in around the school.' : 'Finished pieces and the studio where they were made.')}</p>
-        ${galleryHTML(l, 'work')}</section>
+        <div class="gallery-head"><h3>${a.ex.length ? 'Artwork' : 'Student work'}</h3><span class="gallery-count">${a.ex.length + a.work.length} photos</span></div>
+        <p class="gallery-note">${galleryNote(l)}</p>
+        ${galleryHTML(l)}</section>
       <section class="gallery-block">
         <div class="gallery-head"><h3>Lesson plan</h3></div>
         <p class="gallery-note">As I wrote it in 1997, during my student teaching.</p>
@@ -1309,7 +1333,7 @@ lessonDlg.addEventListener('click', e => {
   const jump = e.target.closest('[data-jump]');
   if (jump) return document.getElementById(jump.dataset.jump).scrollIntoView({ behavior: 'smooth' });
   const view = e.target.closest('[data-view]');
-  if (view) openViewer(view.dataset.view, +view.dataset.i);
+  if (view) openViewer(+view.dataset.view);
 });
 
 // ── LIGHTBOX ──
@@ -1321,20 +1345,21 @@ const ICONS = {
   media: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.5 2C14.5 1.86739 14.4473 1.74021 14.3535 1.64645C14.2598 1.55268 14.1326 1.5 14 1.5C11.245 1.5 8.41812 4.60687 6.84812 6.66437C6.28741 6.49265 5.69425 6.45482 5.11627 6.55392C4.53829 6.65302 3.99161 6.88629 3.52013 7.23499C3.04865 7.58369 2.66553 8.0381 2.40152 8.56172C2.13752 9.08535 1.99999 9.66359 1.99999 10.25C1.99999 12.18 0.778743 13.0456 0.720618 13.0856C0.631923 13.1455 0.564786 13.2323 0.529079 13.3332C0.493371 13.4341 0.490977 13.5437 0.522249 13.6461C0.553521 13.7485 0.616809 13.8381 0.702806 13.9018C0.788803 13.9655 0.892971 13.9999 0.999993 14H5.74999C6.33641 14 6.91465 13.8625 7.43827 13.5985C7.96189 13.3345 8.4163 12.9513 8.765 12.4799C9.1137 12.0084 9.34697 11.4617 9.44607 10.8837C9.54517 10.3057 9.50734 9.71258 9.33562 9.15187C11.3937 7.58187 14.5 4.755 14.5 2ZM5.74999 13H2.16437C2.58624 12.4006 2.99999 11.495 2.99999 10.25C2.99999 9.7061 3.16128 9.17442 3.46345 8.72218C3.76563 8.26995 4.19512 7.91747 4.69761 7.70933C5.20011 7.50119 5.75304 7.44673 6.28649 7.55284C6.81994 7.65895 7.30994 7.92086 7.69454 8.30546C8.07913 8.69005 8.34104 9.18005 8.44715 9.7135C8.55326 10.2469 8.4988 10.7999 8.29066 11.3024C8.08252 11.8049 7.73005 12.2344 7.27781 12.5365C6.82558 12.8387 6.29389 13 5.74999 13ZM7.77624 7.09688C7.99041 6.81938 8.20062 6.55792 8.40687 6.3125C8.9117 6.65357 9.34642 7.0883 9.68749 7.59312C9.44166 7.79896 9.1802 8.00917 8.90312 8.22375C8.61175 7.77238 8.22761 7.38824 7.77624 7.09688ZM10.445 6.92938C10.0675 6.39675 9.60262 5.93185 9.06999 5.55438C11.0562 3.39625 12.5544 2.74187 13.4387 2.56C13.2606 3.445 12.6031 4.94313 10.445 6.92938Z"/></svg>',
   time: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8h3.5"/></svg>',
 };
-const ROLE_NAMES = { ex: 'My example', work: 'Student work' };
-let vRole, vIdx;
+let vIdx;
 
 function showViewer() {
   const l = LESSONS[current];
-  const n = ASPECT[l.slug][vRole].length;
+  const list = photos(l);
+  const n = list.length;
   vIdx = (vIdx + n) % n;
-  viewerImg.src = img(l.slug, `${vRole}-${vIdx + 1}`);
-  viewerImg.alt = `${l.title}: ${ROLE_NAMES[vRole]} ${vIdx + 1}`;
-  viewerCaption.textContent = `${l.title.replace(/[“”]/g, '')} · ${ROLE_NAMES[vRole]} ${vIdx + 1} of ${n}`;
+  const [role, i] = list[vIdx];
+  viewerImg.src = img(l.slug, `${role}-${i + 1}`);
+  viewerImg.alt = `${l.title}: ${photoName(l, role, i)}`;
+  viewerCaption.textContent = `${l.title.replace(/[“”]/g, '')} · ${photoName(l, role, i)}`;
   viewerDlg.querySelectorAll('.viewer-nav').forEach(b => { b.hidden = n < 2; });
 }
-function openViewer(role, i) {
-  vRole = role; vIdx = i;
+function openViewer(k) {
+  vIdx = k;
   showViewer();
   viewerDlg.showModal();
 }

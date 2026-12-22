@@ -71,7 +71,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand img { width: 42px; height: 28px; object-fit: contain; }
-.brand span { font-weight: 500; font-size: 18px; letter-spacing: -0.01em; }
 .site-nav { display: flex; gap: clamp(16px, 3vw, 32px); }
 .site-nav a {
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: lowercase;
@@ -80,27 +79,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .site-nav a:hover { color: var(--text); }
 
-/* ═══════════ HERO ═══════════ */
-.hero { padding: clamp(64px, 12vw, 160px) var(--gutter) clamp(48px, 8vw, 96px); }
-.manifesto {
-  font-size: clamp(28px, 5.4vw, 72px);
-  font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  max-width: 1280px;
-}
-.manifesto span {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.3em);
-  animation: word-in 0.7s var(--ease-out) forwards;
-}
-.manifesto .accent { color: var(--red); font-weight: 500; }
-@keyframes word-in { to { opacity: 1; transform: none; } }
-.hero-sub { margin-top: 32px; }
-
 /* ═══════════ GRID ═══════════ */
-.works { padding: 0 var(--gutter) clamp(64px, 10vw, 128px); }
+.works { padding: clamp(40px, 6vw, 72px) var(--gutter) clamp(64px, 10vw, 128px); }
 .section-head {
   display: flex; justify-content: space-between; align-items: baseline;
   padding-bottom: 16px; margin-bottom: 24px;
@@ -109,7 +89,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .section-head h2 { font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(6px, 1vw, 12px);
 }
 .tile {
@@ -147,7 +127,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-top: 1px solid var(--line);
 }
 .about h2 { font-size: 14px; font-weight: 500; margin-bottom: 20px; }
+.about .accent { color: var(--red); font-weight: 500; }
 .about p { font-size: clamp(18px, 2vw, 22px); font-weight: 300; line-height: 1.5; max-width: 34ch; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
   margin-top: 28px; padding: 14px 22px;
@@ -228,16 +210,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .next-work strong { display: block; font-size: clamp(22px, 3vw, 36px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
 
 /* ═══════════ RESPONSIVE ═══════════ */
-@media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 700px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
   .about { grid-template-columns: 1fr; }
-  .brand span { display: none; }
   .project-imgs img { max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .manifesto span { opacity: 1; transform: none; }
 }
 </style>
 </head>
@@ -246,7 +225,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 <header class="site-header">
   <a class="brand" href="#top" aria-label="crowbarr, back to top">
     <img src="img/logo.png" alt="">
-    <span>crowbarr</span>
   </a>
   <nav class="site-nav" aria-label="Main">
     <a href="#work">work</a>
@@ -256,10 +234,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 </header>
 
 <main id="top">
-  <section class="hero">
-    <h1 class="manifesto" id="manifesto">science fiction. religion. spiritual. multidimensional. outer space. the unknown. punk rock flyers. 80’s skateboard decks. sci-fi movie posters. medieval religious art. surrealism. triumph of death. reclaimed objects. peace. crowbarr.</h1>
-    <p class="hero-sub mono">Paintings, light sculpture, and reclaimed objects by Jeff Barr</p>
-  </section>
+  <h1 class="visually-hidden">crowbarr: art by Jeff Barr</h1>
 
   <section class="works" id="work">
     <div class="section-head">
@@ -272,7 +247,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <section class="about">
     <div id="bio">
       <h2>Bio</h2>
-      <p>Paintings on reclaimed canvas and wood, and light sculptures built from old lamps, shipping crates, and other cast-off objects. Most pieces are named for something out in deep space.</p>
+      <p>science fiction. religion. spiritual. multidimensional. outer space. the unknown. punk rock flyers. 80’s skateboard decks. sci‑fi movie posters. medieval religious art. surrealism. triumph of death. reclaimed objects. peace. <span class="accent">crowbarr.</span></p>
     </div>
     <div id="contact">
       <h2>Contact</h2>
@@ -359,14 +334,6 @@ const CREDITS = {
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = n => String(n).padStart(2, '0');
 const cover = w => `img/covers/${w.slug}.webp?v=${IMG_VERSION}`;
-
-// Hero: fade the manifesto in word by word, "crowbarr." in red
-const manifesto = document.getElementById('manifesto');
-const words = manifesto.textContent.trim().split(/\s+/);
-manifesto.setAttribute('aria-label', manifesto.textContent.trim());
-manifesto.innerHTML = words.map((w, i) =>
-  `<span aria-hidden="true" class="${w === 'crowbarr.' ? 'accent' : ''}" style="animation-delay:${i * 45}ms">${esc(w)}</span>`
-).join(' ');
 
 // Grid
 document.getElementById('work-count').textContent = `${WORKS.length} works`;

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>crowbarr · Art by Jeff Barr</title>
+<meta name="description" content="crowbarr: paintings, light sculpture, and reclaimed objects by Jeff Barr. Science fiction, religion, outer space, and the unknown.">
+<meta property="og:title" content="crowbarr · Art by Jeff Barr">
+<meta property="og:description" content="Paintings, light sculpture, and reclaimed objects.">
+<meta property="og:image" content="https://heybarr.com/art/img/covers/seraphim-epoch.webp">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════ */
+:root {
+  --bg: #0A0A0B;
+  --surface: #141416;
+  --line: #232327;
+  --text: #ECE9E3;
+  --text-muted: #8B8780;
+  --red: #EE2025;
+  --cyan: #15CEE2;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --gutter: clamp(16px, 4vw, 48px);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+::selection { background: var(--red); color: #fff; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* ═══════════ HEADER ═══════════ */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px var(--gutter);
+  background: rgba(10,10,11,0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { width: 42px; height: 28px; object-fit: contain; }
+.brand span { font-weight: 500; font-size: 18px; letter-spacing: -0.01em; }
+.site-nav { display: flex; gap: clamp(16px, 3vw, 32px); }
+.site-nav a {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: lowercase;
+  color: var(--text-muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.site-nav a:hover { color: var(--text); }
+
+/* ═══════════ HERO ═══════════ */
+.hero { padding: clamp(64px, 12vw, 160px) var(--gutter) clamp(48px, 8vw, 96px); }
+.manifesto {
+  font-size: clamp(28px, 5.4vw, 72px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 1280px;
+}
+.manifesto span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.3em);
+  animation: word-in 0.7s var(--ease-out) forwards;
+}
+.manifesto .accent { color: var(--red); font-weight: 500; }
+@keyframes word-in { to { opacity: 1; transform: none; } }
+.hero-sub { margin-top: 32px; }
+
+/* ═══════════ GRID ═══════════ */
+.works { padding: 0 var(--gutter) clamp(64px, 10vw, 128px); }
+.section-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: 16px; margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.section-head h2 { font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 1vw, 12px);
+}
+.tile {
+  position: relative; display: block; overflow: hidden;
+  aspect-ratio: 1; background: var(--surface);
+  text-decoration: none;
+}
+.tile img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s var(--ease-out), filter 0.6s var(--ease-out);
+}
+.tile-info {
+  position: absolute; inset: auto 0 0 0;
+  padding: 48px 16px 14px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.4s var(--ease-out);
+}
+.tile-info strong { display: block; font-weight: 500; font-size: 16px; line-height: 1.25; }
+.tile-info .mono { color: #bdb9b2; }
+@media (hover: hover) {
+  .tile:hover img { transform: scale(1.04); filter: brightness(0.85); }
+  .tile:hover .tile-info { opacity: 1; transform: none; }
+}
+@media (hover: none) {
+  .tile-info { opacity: 1; transform: none; padding: 36px 10px 8px; }
+  .tile-info strong { font-size: 13px; }
+  .tile-info .mono { display: none; }
+}
+
+/* ═══════════ BIO + CONTACT ═══════════ */
+.about {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px);
+  padding: clamp(64px, 10vw, 128px) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.about h2 { font-size: 14px; font-weight: 500; margin-bottom: 20px; }
+.about p { font-size: clamp(18px, 2vw, 22px); font-weight: 300; line-height: 1.5; max-width: 34ch; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 28px; padding: 14px 22px;
+  border: 1px solid var(--text); border-radius: 999px;
+  font-weight: 500; text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.16s var(--ease-out);
+}
+.btn:hover { background: var(--text); color: var(--bg); }
+.btn:active { transform: scale(0.97); }
+.site-footer {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 24px var(--gutter) 32px;
+  border-top: 1px solid var(--line);
+}
+
+/* ═══════════ PROJECT VIEW ═══════════ */
+.project {
+  width: 100%; max-width: none; height: 100%; max-height: none;
+  border: 0; background: var(--bg); color: var(--text);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.project::backdrop { background: var(--bg); }
+.project[open] { animation: project-in 0.4s var(--ease-out); }
+@keyframes project-in { from { opacity: 0; transform: translateY(16px); } }
+.project-bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px var(--gutter);
+  background: rgba(10,10,11,0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.bar-btns { display: flex; gap: 4px; }
+.icon-btn {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 999px;
+  transition: background 0.2s, transform 0.16s var(--ease-out);
+}
+.icon-btn:hover { background: var(--surface); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn svg { width: 20px; height: 20px; }
+.project-head {
+  max-width: 1100px; margin: 0 auto;
+  padding: clamp(40px, 7vw, 88px) var(--gutter) clamp(32px, 5vw, 56px);
+}
+.project-head h1 {
+  font-size: clamp(36px, 6vw, 80px);
+  font-weight: 400; line-height: 1.02; letter-spacing: -0.035em;
+}
+.project-meta { margin-top: 20px; display: flex; flex-direction: column; gap: 4px; }
+.project-meta .mono { font-size: 13px; }
+.sold {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.sold::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.project-imgs {
+  display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 4vw, 56px);
+  padding: 0 var(--gutter) clamp(48px, 8vw, 96px);
+}
+.project-imgs figure { max-width: 1100px; }
+.project-imgs img {
+  width: auto; max-width: 100%; max-height: 88vh; height: auto;
+  margin: 0 auto; background: var(--surface);
+}
+.project-imgs figcaption { margin-top: 12px; text-align: center; }
+.credit { text-align: center; padding: 0 var(--gutter) 48px; }
+.credit a { color: var(--text); }
+.next-work {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin: 0 var(--gutter) var(--gutter); padding: clamp(20px, 3vw, 32px);
+  background: var(--surface); text-decoration: none;
+  transition: background 0.2s;
+}
+.next-work:hover { background: #1b1b1e; }
+.next-work img { width: clamp(72px, 10vw, 120px); aspect-ratio: 1; object-fit: cover; }
+.next-work strong { display: block; font-size: clamp(22px, 3vw, 36px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .about { grid-template-columns: 1fr; }
+  .brand span { display: none; }
+  .project-imgs img { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .manifesto span { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="crowbarr, back to top">
+    <img src="img/logo.png" alt="">
+    <span>crowbarr</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#work">work</a>
+    <a href="#bio">bio</a>
+    <a href="#contact">contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1 class="manifesto" id="manifesto">science fiction. religion. spiritual. multidimensional. outer space. the unknown. punk rock flyers. 80’s skateboard decks. sci-fi movie posters. medieval religious art. surrealism. triumph of death. reclaimed objects. peace. crowbarr.</h1>
+    <p class="hero-sub mono">Paintings, light sculpture, and reclaimed objects by Jeff Barr</p>
+  </section>
+
+  <section class="works" id="work">
+    <div class="section-head">
+      <h2>Work</h2>
+      <span class="mono" id="work-count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="about">
+    <div id="bio">
+      <h2>Bio</h2>
+      <p>Paintings on reclaimed canvas and wood, and light sculptures built from old lamps, shipping crates, and other cast-off objects. Most pieces are named for something out in deep space.</p>
+    </div>
+    <div id="contact">
+      <h2>Contact</h2>
+      <p>For pricing, commissions, questions, or comments, send me an email. I’ll get back to you as soon as possible.</p>
+      <a class="btn" href="mailto:jeffreybarr@gmail.com?subject=crowbarr%20inquiry">Email me
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span class="mono">© crowbarr · Jeff Barr</span>
+  <a class="mono" href="#top">back to top ↑</a>
+</footer>
+
+<dialog class="project" id="project" aria-labelledby="project-title">
+  <div class="project-bar">
+    <span class="mono" id="project-count"></span>
+    <div class="bar-btns">
+      <button class="icon-btn" id="prev" aria-label="Previous work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="icon-btn" id="next" aria-label="Next work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="icon-btn" id="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="project-body"></div>
+</dialog>
+
+<script>
+const WORKS = [
+  {"slug": "pneuma-pod-series-ii", "title": "pneuma : POD series II", "lines": ["reclaimed lamp . light . wood . metal . plastic"], "imgs": [[540, 720], [540, 720], [540, 720]]},
+  {"slug": "dismas-gestas", "title": "dismas † gestas", "lines": ["ink. paint. reclaimed canvas", "76\" x 49.5\""], "imgs": [[720, 506]]},
+  {"slug": "seraphim-epoch", "title": "seraphim : EPOCH", "lines": ["ink. paint. reclaimed canvas", "47\" x 35.4\""], "imgs": [[576, 771], [576, 768], [576, 768], [576, 768]]},
+  {"slug": "wmod", "title": "WMOD", "lines": ["ink. paint. reclaimed canvas", "36x36"], "imgs": [[864, 864]]},
+  {"slug": "praey", "title": "PRÆY", "lines": ["ink. paint. reclaimed canvas", "36x36"], "imgs": [[936, 936]]},
+  {"slug": "trypophobia-ngc-6397", "title": "trypophobia : NGC 6397", "lines": ["ink. paint. reclaimed canvas.", "40” x 40\""], "imgs": [[1512, 1512]]},
+  {"slug": "vessel-x-1872-x1", "title": "vessel : X/1872 X1", "lines": ["ink. paint. reclaimed canvas.", "40” x 40\""], "imgs": [[1512, 1512], [1512, 1512], [1512, 1512]]},
+  {"slug": "vessel-c-1995-o1", "title": "vessel : C/1995 O1", "lines": ["ink. paint. reclaimed canvas.", "24” x 48”"], "imgs": [[1440, 1440], [1350, 1800]]},
+  {"slug": "talitha-xte-j1810197", "title": "talitha: XTE J1810−197", "lines": ["commercial ink. paint. reclaimed canvas.", "39.5” x 39.5”"], "imgs": [[1440, 1440], [1440, 1440], [1440, 1440], [1440, 1440], [1440, 1440], [1440, 1440]]},
+  {"slug": "aither-proplyd", "title": "aither : PROPLYD", "lines": ["commercial ink. paint. reclaimed canvas.", "39.5” x 39.5”"], "imgs": [[1440, 1440]]},
+  {"slug": "afnoguerl-entropy", "title": "AfNoGuErL : entropy", "lines": ["ink. paint. reclaimed canvas.", "48” x 18”"], "imgs": [[1440, 1440]]},
+  {"slug": "beings-scene-being-seen", "title": "beings scene : being seen", "lines": ["ink. paint. reclaimed canvas.", "40” X 30”"], "imgs": [[1329, 1800], [1350, 1800], [1350, 1800], [1350, 1800]]},
+  {"slug": "the-reset-born-again", "title": "the reset : born again", "lines": ["ink. paint. reclaimed canvas.", "40” X 30”"], "imgs": [[1353, 1800], [1350, 1800], [1350, 1800], [1350, 1800]]},
+  {"slug": "kanaloa-cambrian-radiation", "title": "kanaloa : cambrian radiation", "lines": ["mixed media : x-ray lightbox, wood, paint"], "imgs": [[864, 864], [864, 864]]},
+  {"slug": "nazca-sleep-nazca-arrive", "title": "nazca sleep : nazca arrive", "lines": ["ink. paint. reclaimed canvas.", "40” X 30”"], "imgs": [[1080, 1442]]},
+  {"slug": "methuselah-gro-j1655-40", "title": "methuselah : GRO J1655-40", "lines": ["(perpetual sound of pain) ink. paint. reclaimed canvas.", "39.5” X 39.5”"], "imgs": [[1512, 1512], [1512, 1512], [1512, 1512]]},
+  {"slug": "nephilim-wr-124", "title": "nephilim : WR 124", "lines": ["mixed media. reclaimed lamp. reclaimed table wood."], "imgs": [[1440, 1440], [1798, 1800]]},
+  {"slug": "transformative-prints", "title": "transformative prints", "lines": ["ink. paint. reclaimed canvas", "39.5” X 39.5”"], "imgs": [[1440, 1440], [1440, 1440], [1440, 1440]]},
+  {"slug": "daily-bread-stellar-core", "title": "daily bread : STELLAR CORE", "lines": ["ink. paint. reclaimed wood", "72\" X 28\""], "imgs": [[1350, 1800], [1350, 1800]]},
+  {"slug": "pneuma-pod-series", "title": "pneuma : POD series", "lines": ["reclaimed lamp . light . wood . metal . plexiglass . wire", "18” X 14”"], "imgs": [[1440, 1440, "pneuma : POD530"]]},
+  {"slug": "creation-pollux", "title": "creation : POLLUX", "lines": ["ink, oil paint, reclaimed wood, reclaimed metal", "64” x 28.5”"], "imgs": [[1158, 1800], [1440, 962]]},
+  {"slug": "phosphene-blue-ic342", "title": "phosphene blue : IC342", "lines": ["wood . paint . light", "32” x 46”"], "imgs": [[1350, 1800], [1350, 1800], [1350, 1800], [1440, 1440]]},
+  {"slug": "confirmation-19-tauri", "title": "confirmation : 19 TAURI", "lines": ["48” x 48”", "ink/oil paint on canvas"], "imgs": [[1440, 1462], [1440, 1440]]},
+  {"slug": "deer-dancer", "title": "deer dancer : baa hą́ą́h hasin", "lines": ["ink . oil paint . spray paint . reclaimed wood", "17” x 24”"], "imgs": [[1397, 1800]]},
+  {"slug": "immortal-god-particle", "title": "immortal : GOD PARTICLE", "lines": ["ink . light . wood . shipping crate", "44” x 27”"], "imgs": [[1161, 1800], [1440, 1440]]},
+  {"slug": "social-distracting-series", "title": "social distracting series", "lines": ["ink . oil paint . canvas", "48” x 48”"], "imgs": [[1440, 1452], [1440, 1440], [1440, 1440], [1440, 1440]]},
+  {"slug": "ascension-gliese-436b", "title": "ascension : GLIESE 436B", "lines": ["ink . wood", "36” x 26.5”"], "imgs": [[1313, 1800], [1440, 892]], "sold": true},
+  {"slug": "nimbus-j1407b", "title": "nimbus : J1407B", "lines": ["ink . paint . canvas", "30” x 72”"], "imgs": [[1800, 1800], [1440, 1772], [1440, 1781], [1440, 1736]], "sold": true},
+  {"slug": "gods-grace-kepler440b", "title": "god’s grace : KEPLER440B", "lines": ["ink . wood", "27” x 17.5”"], "imgs": [[1223, 1800]]},
+  {"slug": "ca-4-3-18", "title": "CA : 4.3.18", "lines": ["oil paint . spray paint . wood . shipping crate . metal", "37.5” x 29.5” x 17\""], "imgs": [[1440, 1440], [1080, 1080]]},
+  {"slug": "abaddon-3c273", "title": "abaddon : 3C273", "lines": ["ink . wood", "43.5” x 12.5”"], "imgs": [[1343, 1800]]},
+  {"slug": "lots-wife-m16", "title": "lot’s wife : M16", "lines": ["oil paint . wood . reclaimed cassette tape", "11” x 14”"], "imgs": [[1440, 1742]]},
+  {"slug": "waterspirit-europa", "title": "waterspirit : EUROPA", "lines": ["ink . plastic . reclaimed clock", "12” x 12”"], "imgs": [[1440, 1440]]},
+  {"slug": "lifeform-ad3", "title": "lifeform : AD3", "lines": ["tree . light . cement . spray paint", "~90” x 30”"], "imgs": [[1301, 1800], [1350, 1800], [1350, 1800]]},
+  {"slug": "kenosis-dark-energy", "title": "kenosis : DARK ENERGY", "lines": ["ink . wood", "14” x 11”"], "imgs": [[1440, 1748]]},
+  {"slug": "second-death-bootes-void", "title": "second death : BOÖTES VOID", "lines": ["ink . wood", "14” x 11”"], "imgs": [[1440, 1778]]},
+  {"slug": "first-trumpet", "title": "first trumpet", "lines": ["paint . wood", "8” x 8”"], "imgs": [[1440, 1392]]},
+  {"slug": "various", "title": "various", "lines": ["portraits, tattoo art, album covers, and experimentations"], "imgs": [[1800, 1800], [1440, 1440], [1440, 1440], [1440, 1440], [1440, 1762], [1440, 1440], [1250, 1800], [1080, 1079], [1079, 1079], [1800, 1800], [1800, 1800], [1440, 1440], [1440, 1440], [1440, 1440], [1440, 1440]]},
+  {"slug": "archives-pre-2004", "title": "archives : PRE2004", "lines": ["oil paintings (~ 1996 - 2003)"], "imgs": [[1435, 1722, "pneuma"], [1413, 1724, "angel"], [1440, 618, "drift"], [1440, 705, "plantlife AD3"], [1440, 1471, "deer dancer"]]}
+];
+
+// Bump when images change so browsers don't keep stale copies
+const IMG_VERSION = 1;
+const CREDITS = {
+  'ascension-gliese-436b': 'Photo courtesy of <a href="https://goldar.bandcamp.com" target="_blank" rel="noopener">mattelica</a>. Check out the music on Bandcamp.',
+};
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const cover = w => `img/covers/${w.slug}.webp?v=${IMG_VERSION}`;
+
+// Hero: fade the manifesto in word by word, "crowbarr." in red
+const manifesto = document.getElementById('manifesto');
+const words = manifesto.textContent.trim().split(/\s+/);
+manifesto.setAttribute('aria-label', manifesto.textContent.trim());
+manifesto.innerHTML = words.map((w, i) =>
+  `<span aria-hidden="true" class="${w === 'crowbarr.' ? 'accent' : ''}" style="animation-delay:${i * 45}ms">${esc(w)}</span>`
+).join(' ');
+
+// Grid
+document.getElementById('work-count').textContent = `${WORKS.length} works`;
+document.getElementById('grid').innerHTML = WORKS.map((w, i) => `
+  <a class="tile" href="#work/${w.slug}">
+    <img src="${cover(w)}" alt="${esc(w.title)}" width="800" height="800" loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async">
+    <span class="tile-info">
+      <strong>${esc(w.title)}</strong>
+      <span class="mono">${esc(w.lines[0] || '')}</span>
+    </span>
+  </a>`).join('');
+
+// Project view
+const dlg = document.getElementById('project');
+const body = document.getElementById('project-body');
+let current = -1;
+
+function render(i) {
+  const w = WORKS[i];
+  const next = WORKS[(i + 1) % WORKS.length];
+  current = i;
+  document.title = `${w.title} · crowbarr`;
+  document.getElementById('project-count').textContent = `${pad(i + 1)} / ${pad(WORKS.length)}`;
+  body.innerHTML = `
+    <header class="project-head">
+      <h1 id="project-title">${esc(w.title)}</h1>
+      <div class="project-meta">${w.lines.map(l => `<span class="mono">${esc(l)}</span>`).join('')}</div>
+      ${w.sold ? '<span class="sold">Sold</span>' : ''}
+    </header>
+    <div class="project-imgs">
+      ${w.imgs.map(([iw, ih, cap], k) => `
+        <figure>
+          <img src="img/${w.slug}/${k + 1}.webp?v=${IMG_VERSION}" width="${iw}" height="${ih}"
+            alt="${esc(cap || w.title)}${w.imgs.length > 1 ? `, image ${k + 1} of ${w.imgs.length}` : ''}"
+            loading="${k < 2 ? 'eager' : 'lazy'}" decoding="async">
+          ${cap ? `<figcaption class="mono">${esc(cap)}</figcaption>` : ''}
+        </figure>`).join('')}
+    </div>
+    ${CREDITS[w.slug] ? `<p class="credit mono">${CREDITS[w.slug]}</p>` : ''}
+    <a class="next-work" href="#work/${next.slug}">
+      <span><span class="mono">Next work</span><strong>${esc(next.title)}</strong></span>
+      <img src="${cover(next)}" alt="" loading="lazy">
+    </a>`;
+  dlg.scrollTop = 0;
+}
+
+function route() {
+  const m = location.hash.match(/^#work\/(.+)$/);
+  const i = m ? WORKS.findIndex(w => w.slug === m[1]) : -1;
+  if (i >= 0) {
+    render(i);
+    if (!dlg.open) { dlg.showModal(); document.body.style.overflow = 'hidden'; }
+  } else if (dlg.open) {
+    dlg.close();
+  }
+}
+
+function closeProject() {
+  // Go back if we came from the grid so the browser's back button stays sensible
+  if (history.state && history.state.fromGrid) history.back();
+  else history.replaceState(null, '', '#work'), route();
+}
+
+document.getElementById('grid').addEventListener('click', e => {
+  const a = e.target.closest('a.tile');
+  if (!a) return;
+  e.preventDefault();
+  history.pushState({ fromGrid: true }, '', a.getAttribute('href'));
+  route();
+});
+dlg.addEventListener('click', e => {
+  const a = e.target.closest('a.next-work');
+  if (!a) return;
+  e.preventDefault();
+  history.replaceState(history.state, '', a.getAttribute('href'));
+  route();
+});
+const step = d => {
+  history.replaceState(history.state, '', `#work/${WORKS[(current + d + WORKS.length) % WORKS.length].slug}`);
+  route();
+};
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
+document.getElementById('close').addEventListener('click', closeProject);
+dlg.addEventListener('cancel', e => { e.preventDefault(); closeProject(); });
+dlg.addEventListener('close', () => {
+  document.body.style.overflow = '';
+  document.title = 'crowbarr · Art by Jeff Barr';
+  const tile = document.querySelector(`a.tile[href="#work/${WORKS[current].slug}"]`);
+  if (tile) { tile.scrollIntoView({ block: 'center' }); tile.focus({ preventScroll: true }); }
+});
+document.addEventListener('keydown', e => {
+  if (!dlg.open) return;
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+window.addEventListener('popstate', route);
+route();
+</script>
+</body>
+</html>
